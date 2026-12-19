@@ -70,9 +70,7 @@ export function HeroClientPreview() {
         <div className="relative aspect-[16/10] w-full overflow-hidden">
           {/* Iranian Flag Fullscreen Panoramic Background */}
           <div
-            className={`absolute inset-0 transition-transform duration-500 ${
-              screen !== 'menu' ? 'scale-105 blur-[3px]' : 'scale-100'
-            }`}
+            className="absolute inset-0"
             aria-hidden="true"
           >
             {/* Top Green Stripe */}
@@ -158,7 +156,7 @@ export function HeroClientPreview() {
 
           {/* Subtle dark tint when a sub-screen is open */}
           {screen !== 'menu' && (
-            <div className="absolute inset-0 z-10 bg-[#050712]/55 backdrop-blur-[2px]" />
+            <div className="absolute inset-0 z-10 bg-[#050712]/65" />
           )}
 
           {/* MAIN GAME UI LAYER */}
