@@ -1,16 +1,17 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { AuthModal } from './components/AuthModal';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { BackgroundEffects } from './components/BackgroundEffects';
-import { CartDrawer } from './components/CartDrawer';
-import { DownloadPage } from './components/DownloadPage';
-import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { HomePage } from './components/HomePage';
-import { ProductModal } from './components/ProductModal';
-import { ShopPage } from './components/ShopPage';
-import { SupportPage } from './components/SupportPage';
+import { Footer } from './components/Footer';
 import { CATALOG } from './data/catalog';
 import { CartItem, CosmeticItem, PageRoute } from './types';
+
+const AuthModal = lazy(() => import('./components/AuthModal').then((m) => ({ default: m.AuthModal })));
+const CartDrawer = lazy(() => import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer })));
+const DownloadPage = lazy(() => import('./components/DownloadPage').then((m) => ({ default: m.DownloadPage })));
+const HomePage = lazy(() => import('./components/HomePage').then((m) => ({ default: m.HomePage })));
+const ProductModal = lazy(() => import('./components/ProductModal').then((m) => ({ default: m.ProductModal })));
+const ShopPage = lazy(() => import('./components/ShopPage').then((m) => ({ default: m.ShopPage })));
+const SupportPage = lazy(() => import('./components/SupportPage').then((m) => ({ default: m.SupportPage })));
 
 const CART_STORAGE_KEY = 'nex.client.cart.v2';
 
@@ -26,10 +27,12 @@ function loadInitialCart(): CartItem[] {
           Boolean(entry) &&
           typeof entry.id === 'string' &&
           typeof entry.qty === 'number' &&
+          Number.isFinite(entry.qty) &&
           entry.qty > 0 &&
           CATALOG.some((c) => c.id === entry.id && !c.free)
       )
-      .map((entry) => ({ id: entry.id, qty: Math.min(99, Math.floor(entry.qty)) }));
+      .map((entry) => ({ id: entry.id, qty: Math.min(99, Math.floor(entry.qty)) }))
+      .filter((entry) => entry.qty > 0);
   } catch {
     return [];
   }
@@ -49,7 +52,7 @@ export default function App() {
     try {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
     } catch {
-      // Ignore storage errors in restricted browsing modes
+      // Storage can be unavailable in private or restricted browsing modes.
     }
   }, [cart]);
 
@@ -63,7 +66,6 @@ export default function App() {
     document.title = titles[route];
   }, [route]);
 
-  // Close panels on Escape key
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -76,7 +78,6 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Lock body scroll when overlay is open
   useEffect(() => {
     const locked = cartOpen || authOpen || Boolean(selectedProduct);
     document.body.style.overflow = locked ? 'hidden' : '';
@@ -85,19 +86,14 @@ export default function App() {
     };
   }, [cartOpen, authOpen, selectedProduct]);
 
-  // Clean up toast timer on unmount
-  useEffect(() => {
-    return () => {
-      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    };
+  useEffect(() => () => {
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
   }, []);
 
   const notify = (message: string) => {
     setToast(message);
-    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = window.setTimeout(() => {
-      setToast(null);
-    }, 2800);
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setToast(null), 2800);
   };
 
   const navigate = (targetRoute: PageRoute, sectionId?: string) => {
@@ -109,10 +105,7 @@ export default function App() {
 
     if (sectionId) {
       window.setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 60);
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -139,32 +132,26 @@ export default function App() {
     setCart((prev) =>
       prev
         .map((entry) =>
-          entry.id === id ? { ...entry, qty: entry.qty + delta } : entry
+          entry.id === id
+            ? { ...entry, qty: Math.max(0, Math.min(99, entry.qty + delta)) }
+            : entry
         )
         .filter((entry) => entry.qty > 0)
     );
   };
 
-  const handleRemoveItem = (id: string) => {
-    setCart((prev) => prev.filter((entry) => entry.id !== id));
-  };
-
+  const handleRemoveItem = (id: string) => setCart((prev) => prev.filter((entry) => entry.id !== id));
   const handleClearCart = () => {
     setCart([]);
     notify('سبد خرید خالی شد.');
   };
 
-  const cartCount = useMemo(
-    () => cart.reduce((sum, entry) => sum + entry.qty, 0),
-    [cart]
-  );
-
+  const cartCount = useMemo(() => cart.reduce((sum, entry) => sum + entry.qty, 0), [cart]);
   const cartIds = useMemo(() => new Set(cart.map((entry) => entry.id)), [cart]);
 
   return (
     <div className="relative min-h-screen overflow-x-clip text-[#f5f2ff]">
       <BackgroundEffects />
-
       <Header
         activeRoute={route}
         activeSection={activeSection}
@@ -175,57 +162,46 @@ export default function App() {
       />
 
       <main className="relative z-10 min-h-[70vh]">
-        <div key={route} className="nex-page-in">
-          {route === 'home' && (
-            <HomePage
-              onNavigate={navigate}
-              onSelectProduct={setSelectedProduct}
-              onAddToCart={handleAddToCart}
-            />
-          )}
-
-          {route === 'shop' && (
-            <ShopPage
-              cartIds={cartIds}
-              onSelectProduct={setSelectedProduct}
-              onAddToCart={handleAddToCart}
-              onNotify={notify}
-            />
-          )}
-
-          {route === 'download' && <DownloadPage onNavigate={navigate} />}
-
-          {route === 'support' && <SupportPage onNotify={notify} />}
-        </div>
+        <Suspense fallback={<div className="min-h-[70vh]" aria-label="در حال بارگذاری صفحه" />}>
+          <div key={route} className="nex-page-in">
+            {route === 'home' && (
+              <HomePage onNavigate={navigate} onSelectProduct={setSelectedProduct} onAddToCart={handleAddToCart} />
+            )}
+            {route === 'shop' && (
+              <ShopPage cartIds={cartIds} onSelectProduct={setSelectedProduct} onAddToCart={handleAddToCart} onNotify={notify} />
+            )}
+            {route === 'download' && <DownloadPage onNavigate={navigate} />}
+            {route === 'support' && <SupportPage onNotify={notify} />}
+          </div>
+        </Suspense>
       </main>
 
       <Footer onNavigate={navigate} />
 
-      <CartDrawer
-        open={cartOpen}
-        items={cart}
-        onClose={() => setCartOpen(false)}
-        onUpdateQty={handleUpdateQty}
-        onRemove={handleRemoveItem}
-        onClear={handleClearCart}
-        onBrowseShop={() => navigate('shop')}
-        onNotify={notify}
-      />
+      <Suspense fallback={null}>
+        <CartDrawer
+          open={cartOpen}
+          items={cart}
+          onClose={() => setCartOpen(false)}
+          onUpdateQty={handleUpdateQty}
+          onRemove={handleRemoveItem}
+          onClear={handleClearCart}
+          onBrowseShop={() => navigate('shop')}
+          onNotify={notify}
+        />
+        <ProductModal
+          item={selectedProduct}
+          inCart={selectedProduct ? cartIds.has(selectedProduct.id) : false}
+          onClose={() => setSelectedProduct(null)}
+          onAddToCart={(id) => {
+            handleAddToCart(id);
+            setSelectedProduct(null);
+            setCartOpen(true);
+          }}
+        />
+        <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
+      </Suspense>
 
-      <ProductModal
-        item={selectedProduct}
-        inCart={selectedProduct ? cartIds.has(selectedProduct.id) : false}
-        onClose={() => setSelectedProduct(null)}
-        onAddToCart={(id) => {
-          handleAddToCart(id);
-          setSelectedProduct(null);
-          setCartOpen(true);
-        }}
-      />
-
-      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
-
-      {/* Toast notification */}
       {toast && (
         <div
           role="status"
