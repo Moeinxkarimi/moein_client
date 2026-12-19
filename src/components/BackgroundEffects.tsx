@@ -17,27 +17,6 @@ export function BackgroundEffects() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const layer = layerRef.current;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!layer || reduce) return;
-
-    let rafId = 0;
-    const onScroll = () => {
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        rafId = 0;
-        layer.style.setProperty('--sy', String(window.scrollY));
-      });
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  useEffect(() => {
     const canvas = canvasRef.current;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!canvas || reduce) return;
@@ -48,8 +27,14 @@ export function BackgroundEffects() {
     let width = 0;
     let height = 0;
     const resize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      const scale = Math.min(window.devicePixelRatio || 1, 1.25);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
     };
     resize();
     window.addEventListener('resize', resize);
@@ -74,7 +59,7 @@ export function BackgroundEffects() {
       return off;
     };
 
-    const count = window.innerWidth < 768 ? 18 : 38;
+    const count = window.innerWidth < 768 ? 7 : 15;
     const particles: Particle[] = [];
     const resetParticle = (p: Particle, initial: boolean): Particle => {
       p.x = Math.random() * width;
@@ -95,7 +80,7 @@ export function BackgroundEffects() {
     let last = 0;
     const tick = (now: number) => {
       animId = requestAnimationFrame(tick);
-      if (document.hidden || now - last < 33) return;
+      if (document.hidden || now - last < 40) return;
       const k = last ? Math.min(3, (now - last) / 16.7) : 1.5;
       last = now;
 
@@ -141,8 +126,7 @@ export function BackgroundEffects() {
 
       {/* Uploaded dragon line-art & shaded dragons with screen blend */}
       <div
-        className="absolute top-[9vh] -left-[10vw] w-[min(48vw,680px)] will-change-transform"
-        style={{ transform: 'translate3d(0, calc(var(--sy, 0) * -0.045px), 0)' }}
+        className="ambient-dragon absolute top-[9vh] -left-[10vw] w-[min(48vw,680px)]"
       >
         <img
           src={ASSETS.dragonLine}
@@ -152,8 +136,7 @@ export function BackgroundEffects() {
       </div>
 
       <div
-        className="absolute top-[3vh] -right-[4vw] w-[min(32vw,460px)] will-change-transform"
-        style={{ transform: 'translate3d(0, calc(var(--sy, 0) * -0.08px), 0)' }}
+        className="ambient-dragon absolute top-[3vh] -right-[4vw] w-[min(32vw,460px)]"
       >
         <img
           src={ASSETS.dragonShaded}
@@ -163,8 +146,7 @@ export function BackgroundEffects() {
       </div>
 
       <div
-        className="absolute -bottom-[12vh] right-[8vw] w-[min(38vw,540px)] will-change-transform"
-        style={{ transform: 'translate3d(0, calc(var(--sy, 0) * -0.03px), 0)' }}
+        className="ambient-dragon absolute -bottom-[12vh] right-[8vw] w-[min(38vw,540px)]"
       >
         <img
           src={ASSETS.dragonLineAlt}
@@ -174,7 +156,7 @@ export function BackgroundEffects() {
       </div>
 
       {/* Ember particles */}
-      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+      <canvas ref={canvasRef} className="ambient-particles absolute inset-0 h-full w-full" />
 
       {/* Soft vignette */}
       <div
