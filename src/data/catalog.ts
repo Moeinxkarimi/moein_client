@@ -2,11 +2,11 @@ import { CosmeticItem, CosmeticType, FaqItem, FeatureItem, ShowcaseAsset, StepIt
 
 /** Official uploaded assets (stored in /public/assets/aistudio/) */
 export const ASSETS = {
-  logo: '/assets/nexlogo-m.svg',
-  dragonLine: '/assets/aistudio/drg_line_b12b69c4.webp',
-  dragonLineAlt: '/assets/aistudio/drg_line2_e902fa94.webp',
-  dragonShaded: '/assets/aistudio/drg_s_6b79b552.webp',
-  dragonShadedAlt: '/assets/aistudio/drg_s2_18d820b0.webp',
+  logo: './assets/nexlogo-m.svg',
+  dragonLine: './assets/aistudio/drg_line_b12b69c4.webp',
+  dragonLineAlt: './assets/aistudio/drg_line2_e902fa94.webp',
+  dragonShaded: './assets/aistudio/drg_s_6b79b552.webp',
+  dragonShadedAlt: './assets/aistudio/drg_s2_18d820b0.webp',
 } as const;
 
 /** Official Moein Client community & store links */
