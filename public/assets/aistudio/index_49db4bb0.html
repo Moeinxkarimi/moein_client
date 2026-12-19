@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<?xml encoding="UTF-8"><html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nex Client &mdash; &#1606;&#1705;&#1587; &#1705;&#1604;&#1575;&#1740;&#1606;&#1578; | Minecraft 1.8.9 PvP Client</title>
+<meta name="description" content="Nex Client&#1563; &#1604;&#1575;&#1606;&#1670;&#1585; &#1608; &#1705;&#1604;&#1575;&#1740;&#1606;&#1578; Minecraft 1.8.9 &#1576;&#1585;&#1575;&#1740; PvP &#1608; BedWars&#1548; &#1576;&#1575; &#1705;&#1575;&#1586;&#1605;&#1578;&#1740;&#1705;&zwnj;&#1607;&#1575;&#1740; &#1605;&#1578;&#1581;&#1585;&#1705;&#1548; &#1588;&#1582;&#1589;&#1740;&zwnj;&#1587;&#1575;&#1586;&#1740; &#1608; &#1583;&#1575;&#1606;&#1604;&#1608;&#1583;&#1607;&#1575;&#1740; Windows 7/10/11.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://nexclient.ir/">
+<meta name="theme-color" content="#08070d">
+<meta property="og:title" content="Nex Client &mdash; &#1606;&#1705;&#1587; &#1705;&#1604;&#1575;&#1740;&#1606;&#1578;">
+<meta property="og:description" content="Nex Client &mdash; Minecraft 1.8.9 PvP &amp; BedWars client">
+<meta property="og:url" content="https://nexclient.ir/">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nexclient.ir/assets/img/nexlogo.webp">
+<meta property="og:image:alt" content="Nex Client &mdash; N logo">
+<link rel="icon" type="image/webp" href="images/nexlogo.webp">
+<link rel="apple-touch-icon" href="images/nexlogo.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site-v2.css">
+<link rel="stylesheet" href="css/site-v3.css">
+</head>
+<body>
+<div class="bgfx" aria-hidden="true">
+  <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i><i class="orb o5"></i><i class="orb o6"></i>
+  <div class="grid"></div>
+  <div class="drg d1"><img src="images/drg_line.webp" alt=""></div>
+  <div class="drg d2"><img src="images/drg_s.webp" alt=""></div>
+  <div class="drg d3"><img src="images/drg_line2.webp" alt=""></div>
+  <div class="drg d4"><img src="images/drg_s2.webp" alt=""></div>
+  <canvas class="embers" id="embers"></canvas>
+  <div class="vig"></div>
+</div>
+
+<header class="top">
+  <div class="bar">
+    <div class="start">
+      <a class="brand" href="/"><img src="images/nexlogo.webp" alt="Nex Client"><span class="bt"><b>Nex<span>Client</span></b><em class="ver">v1.3 beta</em></span></a>
+      <span class="livechip" id="liveChip" title="&#1576;&#1575;&#1586;&#1740;&#1705;&#1606; &#1570;&#1606;&#1604;&#1575;&#1740;&#1606;"><i class="dot off"></i><span id="liveN">&mdash;</span></span>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="/" data-r="home"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span data-i18n="nav.home">&#1582;&#1575;&#1606;&#1607;</span></a>
+      <a href="/shop" data-r="shop"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1 13H5z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg><span data-i18n="nav.shop">&#1601;&#1585;&#1608;&#1588;&#1711;&#1575;&#1607;</span></a>
+      <a href="/redeem" data-r="redeem"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"></rect><path d="M12 8v13M3 12h18"></path></svg><span data-i18n="nav.redeem">&#1585;&#1583;&#1740;&#1605; &#1705;&#1583;</span></a>
+      <a href="/tickets" data-r="tickets"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"></path></svg><span data-i18n="nav.support">&#1662;&#1588;&#1578;&#1740;&#1576;&#1575;&#1606;&#1740;</span></a>
+      <a href="/download" data-r="download"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"></path></svg><span data-i18n="nav.download">&#1583;&#1575;&#1606;&#1604;&#1608;&#1583;</span></a>
+      <a href="/admin" data-r="admin" id="navAdmin" hidden><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"></path></svg><span data-i18n="nav.admin">&#1605;&#1583;&#1740;&#1585;&#1740;&#1578;</span></a>
+    </nav>
+    <div class="end">
+      <button class="btn sm icon cartbtn" id="cartBtn" title="&#1587;&#1576;&#1583; &#1582;&#1585;&#1740;&#1583;" aria-label="&#1587;&#1576;&#1583; &#1582;&#1585;&#1740;&#1583;"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 7.6h14.1l-1.7 7a2 2 0 0 1-1.9 1.5H9.3a2 2 0 0 1-2-1.6z" fill="currentColor" fill-opacity=".16" stroke="none"></path><path d="M2.6 3.6h2.3l2.4 11.4a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.5l1.7-7.5H6.6"></path><path d="M10.5 11.4h6"></path><circle cx="9.8" cy="20.2" r="1.45"></circle><circle cx="17.4" cy="20.2" r="1.45"></circle></svg><i id="cartN" hidden>0</i></button>
+      <button class="btn sm langbtn" id="langBtn" title="Language / &#1586;&#1576;&#1575;&#1606;" aria-label="Language"><span class="flag" id="langFlag"></span><b id="langLbl">EN</b></button>
+      <div id="authBox"></div>
+      <button class="btn sm icon burger" id="burger" aria-label="&#1605;&#1606;&#1608;"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    </div>
+  </div>
+  <div class="statusbar" id="statusBar"></div>
+</header>
+
+<main id="view"></main>
+
+<footer class="foot">
+  <div class="fcard">
+    <img class="fdragon" src="images/drg_s.webp" alt="" aria-hidden="true">
+    <div class="fgrid">
+      <div class="about">
+        <a class="brand" href="/"><img src="images/nexlogo.webp" alt="Nex Client"><span class="bt"><b>Nex<span>Client</span></b><em class="ver">v1.3 beta</em></span></a>
+        <p data-i18n="foot.about">&#1606;&#1705;&#1587; &#1705;&#1604;&#1575;&#1740;&#1606;&#1578; &#1576;&#1575; &#1578;&#1605;&#1585;&#1705;&#1586; &#1576;&#1585; &#1705;&#1740;&#1601;&#1740;&#1578;&#1548; &#1593;&#1605;&#1604;&#1705;&#1585;&#1583; &#1608; &#1578;&#1580;&#1585;&#1576;&#1607;&zwnj;&#1575;&#1740; &#1585;&#1608;&#1575;&#1606; &#1587;&#1575;&#1582;&#1578;&#1607; &#1588;&#1583;&#1607; &#1578;&#1575; &#1605;&#1575;&#1740;&#1606;&#1705;&#1585;&#1601;&#1578; &#1777;.&#1784;.&#1785; &#1585;&#1575; &#1576;&#1607;&#1578;&#1585; &#1575;&#1586; &#1607;&#1605;&#1740;&#1588;&#1607; &#1578;&#1580;&#1585;&#1576;&#1607; &#1705;&#1606;&#1740;&#1583;&#1563; &#1587;&#1585;&#1740;&#1593;&#1548; &#1587;&#1576;&#1705; &#1608; &#1662;&#1585; &#1575;&#1586; &#1575;&#1605;&#1705;&#1575;&#1606;&#1575;&#1578; &#1581;&#1585;&#1601;&#1607;&zwnj;&#1575;&#1740; &#1576;&#1585;&#1575;&#1740; PvP &#1608; &#1576;&#1583;&#1608;&#1575;&#1585;&#1586;.</p>
+
+      </div>
+      <div><h4 data-i18n="foot.client">&#1606;&#1705;&#1587; &#1705;&#1604;&#1575;&#1740;&#1606;&#1578;</h4><ul><li><a href="/download" data-i18n="foot.download">&#1583;&#1575;&#1606;&#1604;&#1608;&#1583;</a></li><li><a href="/shop" data-i18n="foot.cosmetics">&#1601;&#1585;&#1608;&#1588;&#1711;&#1575;&#1607; &#1705;&#1575;&#1586;&#1605;&#1578;&#1740;&#1705;</a></li><li><a href="/redeem" data-i18n="foot.redeem">&#1585;&#1583;&#1740;&#1605; &#1705;&#1583;</a></li></ul></div>
+      <div><h4 data-i18n="nav.support">&#1662;&#1588;&#1578;&#1740;&#1576;&#1575;&#1606;&#1740;</h4><ul><li><a href="/tickets" data-i18n="foot.tickets">&#1578;&#1740;&#1705;&#1578;&zwnj;&#1607;&#1575;</a></li><li><a href="/" data-go="faq" data-i18n="foot.faq">&#1587;&#1572;&#1575;&#1604;&#1575;&#1578; &#1585;&#1575;&#1740;&#1580;</a></li><li><a href="/tickets?new=partner" data-i18n="foot.partner">&#1607;&#1605;&#1705;&#1575;&#1585;&#1740; &#1608; &#1662;&#1575;&#1585;&#1578;&#1606;&#1585;&#1740;</a></li></ul></div>
+      <div><h4 data-i18n="foot.contact">&#1575;&#1585;&#1578;&#1576;&#1575;&#1591; &#1576;&#1575; &#1605;&#1575;</h4>
+        <div class="socials" id="social">
+          <a href="https://www.aparat.com/MatinProPL" target="_blank" rel="noopener" data-s="aparat"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.6"></circle><circle cx="12" cy="5.6" r="1.5"></circle><circle cx="12" cy="18.4" r="1.5"></circle><circle cx="5.6" cy="12" r="1.5"></circle><circle cx="18.4" cy="12" r="1.5"></circle></svg>&#1570;&#1662;&#1575;&#1585;&#1575;&#1578;</a>
+          <a href="https://rubika.ir/irmrnexa" target="_blank" rel="noopener" data-s="rubika"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"></path><path d="M12 7.5 16 10v4l-4 2.5L8 14v-4z"></path></svg>&#1585;&#1608;&#1576;&#1740;&#1705;&#1575;</a>
+          <a class="don" href="https://daramet.com/MrNexa" target="_blank" rel="noopener" data-s="daramet"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.5-9A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 9.5 5c-2.5 4.5-9.5 9-9.5 9z"></path></svg><span data-i18n="foot.donateLink">&#1583;&#1608;&#1606;&#1740;&#1578;</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="fbottom">
+      <div class="made"><span data-i18n="foot.made">&#1587;&#1575;&#1582;&#1578;&#1607;&zwnj;&#1588;&#1583;&#1607; &#1576;&#1575; &#10084; &#1578;&#1608;&#1587;&#1591;</span> <b>MrNexa</b></div>
+  <a class="donate-card donate-foot" id="donateCard" href="https://daramet.com/MrNexa" target="_blank" rel="noopener">
+          <span class="hic"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.5-9A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 9.5 5c-2.5 4.5-9.5 9-9.5 9z"></path></svg></span>
+          <span><b data-i18n="foot.donate">&#1581;&#1605;&#1575;&#1740;&#1578; &#1575;&#1586; &#1606;&#1705;&#1587; &#1705;&#1604;&#1575;&#1740;&#1606;&#1578;</b><span data-i18n="foot.donateDesc">&#1576;&#1575; &#1583;&#1608;&#1606;&#1740;&#1578; &#1583;&#1585; &#1583;&#1575;&#1585;&#1605;&#1578;&#1548; &#1576;&#1607; &#1585;&#1588;&#1583; &#1608; &#1575;&#1583;&#1575;&#1605;&#1607;&zwnj;&#1740; &#1662;&#1585;&#1608;&#1688;&#1607; &#1705;&#1605;&#1705; &#1705;&#1606;&#1740;&#1583;.</span></span>
+        </a>
+      <div class="legal-col"><div class="legal" data-i18n="foot.legal">&#1606;&#1705;&#1587; &#1705;&#1604;&#1575;&#1740;&#1606;&#1578; &#1740;&#1705; &#1662;&#1585;&#1608;&#1688;&#1607;&zwnj;&#1740; &#1605;&#1587;&#1578;&#1602;&#1604; &#1575;&#1587;&#1578; &#1608; &#1607;&#1740;&#1670; &#1608;&#1575;&#1576;&#1587;&#1578;&#1711;&#1740; &#1585;&#1587;&#1605;&#1740; &#1576;&#1607; Mojang &#1740;&#1575; Microsoft &#1606;&#1583;&#1575;&#1585;&#1583;.</div><div class="cr"><span class="en">&copy; 2026 Nex Client</span> &mdash; <span data-i18n="foot.rights">&#1578;&#1605;&#1575;&#1605;&#1740; &#1581;&#1602;&#1608;&#1602; &#1605;&#1581;&#1601;&#1608;&#1592; &#1575;&#1587;&#1578;.</span></div></div>
+    </div>
+  </div>
+</footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="cart">
+  <header><b><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"></path><path d="M6 6 5 3H2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg> &#1587;&#1576;&#1583; &#1582;&#1585;&#1740;&#1583;</b><button class="x" data-close aria-label="&#1576;&#1587;&#1578;&#1606;">&#10005;</button></header>
+  <div class="list" id="cartList"></div>
+  <footer id="cartFoot">
+    <div class="saverow" id="cartSave"></div>
+    <div class="totrow"><span class="mut">&#1605;&#1576;&#1604;&#1594; &#1602;&#1575;&#1576;&#1604; &#1662;&#1585;&#1583;&#1575;&#1582;&#1578;</span><b class="big en" id="cartTotal">0</b></div>
+    <div class="msg bad" id="cartMsg"></div>
+    <button class="btn pri lg block" id="payBtn">&#1662;&#1585;&#1583;&#1575;&#1582;&#1578; &#1575;&#1605;&#1606;</button>
+  </footer>
+</aside>
+
+<div class="modal" id="giftModal">
+  <div class="card">
+    <h3>&#1582;&#1585;&#1740;&#1583; &#1705;&#1583; &#1607;&#1583;&#1740;&#1607;</h3>
+    <div class="row"><img class="thumb" id="giftPic" alt=""><div class="grow"><b id="giftName"></b><div class="mut en" id="giftEn"></div></div></div>
+    <div class="qty"><button class="x" id="qMinus">&minus;</button><b id="qVal">1</b><button class="x" id="qPlus">+</button></div>
+    <p class="hint" style="text-align:center">&#1576;&#1593;&#1583; &#1575;&#1586; &#1662;&#1585;&#1583;&#1575;&#1582;&#1578;&#1548; &#1705;&#1583;&#1607;&#1575; &#1583;&#1585; &laquo;&#1581;&#1587;&#1575;&#1576; &#1605;&#1606;&raquo; &#1606;&#1605;&#1575;&#1740;&#1588; &#1583;&#1575;&#1583;&#1607; &#1605;&#1740;&zwnj;&#1588;&#1608;&#1606;&#1583;.</p>
+    <div class="row" style="margin:14px 0"><span class="grow mut">&#1605;&#1576;&#1604;&#1594;</span><b class="price" id="giftTotal"></b></div>
+    <div class="msg bad" id="giftMsg"></div>
+    <div class="row"><button class="btn" data-close>&#1575;&#1606;&#1589;&#1585;&#1575;&#1601;</button><button class="btn pri grow" id="giftPay">&#1662;&#1585;&#1583;&#1575;&#1582;&#1578;</button></div>
+  </div>
+</div>
+<div class="modal viewer" id="viewerModal"><div class="card vcard" id="viewerBody"></div></div>
+<div class="modal" id="modal"><div id="modalBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="js/nexview.js"></script>
+<script src="js/app.js"></script>
+<script src="js/goftino.js"></script>
+</body>
+</html>

@@ -1,0 +1,945 @@
+/* ============================================================================
+   Nex Client — v1.3 beta site refresh
+   Dark, transparent "liquid glass" theme. Layered on top of site.css + site-v2.css.
+   Style-only: no functional/markup behaviour depends on this file.
+   ============================================================================ */
+:root{
+  --g1:#f6f3ff; --g2:#c3b2ff; --g3:#8d7bff; --g4:#5db8ff;   /* shared gradient stops */
+  --glass:rgba(18,17,30,.52);
+  --glass-brd:rgba(255,255,255,.1);
+  --radius-lg:28px; --radius-xl:34px;
+}
+
+/* ---- site-wide gradient background: navy, calm, low detail (#27 #29) ---- */
+body:before{
+  background:
+    radial-gradient(1100px 620px at 82% -6%, rgba(97,86,214,.22), transparent 60%),
+    radial-gradient(900px 560px at 6% 20%, rgba(60,86,190,.16), transparent 60%),
+    radial-gradient(1000px 700px at 50% 108%, rgba(78,70,170,.14), transparent 62%),
+    linear-gradient(180deg,#070910 0%,#0a0c17 46%,#080910 100%) !important;
+}
+.bgfx{opacity:.22;filter:saturate(.7)}
+.bgfx .grid{opacity:.04}
+.bgfx .orb{filter:blur(84px);opacity:.1}
+.bgfx .drg{opacity:.03}           /* calm the dragon artwork so the bg never looks blotchy (#28 #29) */
+
+/* glass helper used across the new sections */
+.glass-panel,.glass-card,.card{
+  background:linear-gradient(150deg,rgba(255,255,255,.055),rgba(16,15,27,.5)) !important;
+  border:1px solid var(--glass-brd) !important;
+  backdrop-filter:blur(26px) saturate(150%) !important;
+  -webkit-backdrop-filter:blur(26px) saturate(150%) !important;
+  box-shadow:0 24px 70px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+.big-h{font-size:clamp(32px,3.6vw,50px) !important;font-weight:800 !important;line-height:1.3 !important;letter-spacing:-.6px}
+.xl-h{font-size:clamp(36px,4.4vw,62px) !important}
+.big-sub{font-size:clamp(14px,1.3vw,17px) !important;color:#c3bed3 !important;line-height:2 !important;max-width:720px}
+.grad{background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 40%,var(--g3) 72%,var(--g4) 118%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* a compact "pill" eyebrow sized exactly to its text (#46 #62) */
+.eyebrow-chip{
+  display:inline-flex !important;align-items:center;width:max-content;margin:0 auto 14px;
+  padding:7px 16px;border-radius:999px;
+  background:rgba(141,123,255,.12);border:1px solid rgba(167,139,250,.28);
+  color:#cfc3ff;font:700 11px var(--en);letter-spacing:.18em;backdrop-filter:blur(10px)}
+.eyebrow-lg{font-size:13px !important;padding:9px 20px}
+.trailer-h .eyebrow-chip,.syspick .eyebrow-chip{margin-inline:0}
+
+/* ======================================================================
+   HEADER  (#1-#14, #22)
+   ====================================================================== */
+.top{background:transparent !important;border-bottom:0 !important;padding:14px 0 !important}   /* kill the 2nd background behind the header (#11) */
+.top .bar{
+  width:min(1340px,calc(100% - 34px)) !important;
+  border-radius:999px !important;                                   /* fully round header (#5) */
+  border:1px solid rgba(255,255,255,.1) !important;
+  background:linear-gradient(180deg,rgba(26,24,42,.46),rgba(14,13,24,.42)) !important;   /* transparent glass (#12) */
+  backdrop-filter:blur(30px) saturate(160%) !important;
+  -webkit-backdrop-filter:blur(30px) saturate(160%) !important;
+  box-shadow:0 14px 44px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08) !important;
+  padding:9px 16px !important;min-height:62px !important;gap:12px}
+
+.brand{gap:12px}
+.brand>img{width:48px !important;height:48px !important;filter:drop-shadow(0 0 16px rgba(125,91,255,.4))}   /* bigger logo (#4) */
+.brand .bt b{font:600 20px var(--head) !important;letter-spacing:.2px !important}                            /* thinner, elegant (#1) */
+.brand .bt b span{color:#c4b5fd;font-weight:700}
+.brand .ver,.version-pill{                                                                                   /* version closer + cleaner (#3 #14) */
+  margin-inline-start:4px;padding:3px 9px;border-radius:999px;
+  background:rgba(141,123,255,.16);border:1px solid rgba(167,139,250,.3);
+  color:#d7ccff;font:600 10px var(--en) !important;letter-spacing:.3px;vertical-align:middle}
+
+.livechip{                                                                                                   /* online chip bigger + nicer (#2) */
+  gap:8px;padding:8px 14px !important;border-radius:999px !important;
+  border:1px solid rgba(95,243,154,.22) !important;background:rgba(40,80,60,.28) !important;
+  font-size:13px !important;font-weight:600;color:#d6ffe8}
+.livechip .dot{width:8px;height:8px;background:#4ee38a;box-shadow:0 0 12px #4ee38a}
+.livechip .dot.off{background:#7b8794;box-shadow:none}
+.livechip #liveN{font-size:13px}
+
+.nav{gap:3px}
+.nav a{border-radius:999px !important;padding:10px 15px !important;font-size:14px !important;font-weight:500 !important;color:#cdc8da}   /* bigger text, not bold (#7) */
+.nav a svg{width:21px;height:21px;opacity:.85}                                                                /* bigger icons (#7) */
+.nav a:hover,.nav a.on{color:#fff;background:rgba(167,139,250,.16)}
+
+.end{gap:9px}
+.end .btn{border-radius:999px !important}                                                                     /* everything round (#6) */
+.end .btn.icon{width:46px;height:46px}
+.langbtn b{font:500 12px var(--en) !important;letter-spacing:.5px}                                            /* EN/FA thinner (#9) */
+
+/* cart button — bigger, round, refined (#8) */
+.cartbtn{width:48px !important;height:48px !important;position:relative;
+  background:rgba(167,139,250,.1) !important;border:1px solid rgba(167,139,250,.24) !important}
+.cartbtn:hover{background:rgba(167,139,250,.2) !important;transform:translateY(-1px)}
+.cartbtn svg{width:23px;height:23px;color:#d8ccff}
+.cartbtn #cartN{position:absolute;top:-4px;inset-inline-end:-4px;min-width:19px;height:19px;padding:0 5px;
+  display:grid;place-items:center;border-radius:999px;background:linear-gradient(135deg,#8b5cf6,#6366f1);
+  color:#fff;font:700 11px var(--en);box-shadow:0 3px 10px rgba(99,102,241,.5)}
+
+/* account chip with rank under the name + bigger Steve (#10) */
+.acct-chip{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 6px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);transition:.2s}
+.acct-chip:hover{border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.12);transform:translateY(-1px)}
+.acct-ava{width:38px;height:38px;border-radius:50%;object-fit:cover;image-rendering:pixelated;
+  border:2px solid rgba(167,139,250,.4);box-shadow:0 0 14px rgba(125,91,255,.3)}
+.acct-meta{display:flex;flex-direction:column;line-height:1.15}
+.acct-meta b{font:600 14px var(--en);color:#f4f1ff}
+.acct-meta em{font:700 10px var(--en);font-style:normal;letter-spacing:.06em;color:var(--rc,#b7a6ff);text-transform:uppercase}
+
+/* login / sign-up button — rounder, bigger, attractive (#22) */
+.reg-btn{border-radius:999px !important;padding:11px 20px !important;font-weight:600 !important;
+  background:linear-gradient(135deg,#9278f3,#6f5be5) !important;border:1px solid rgba(190,170,255,.5) !important;
+  box-shadow:0 10px 26px rgba(104,83,226,.3) !important;gap:8px}
+.reg-btn svg{width:18px;height:18px}
+.reg-btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(104,83,226,.42) !important}
+
+/* ======================================================================
+   HERO (#16-#26)
+   ====================================================================== */
+.hero-v3{padding:70px 0 44px}
+.hero-v3-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.08fr);align-items:center;gap:56px}
+.hero-v3 .hero-txt{max-width:600px}
+.hero-v3 h1{font-size:clamp(42px,5.4vw,72px) !important;font-weight:700 !important;line-height:1.18 !important;   /* bigger, lighter (#21) */
+  letter-spacing:-1.5px;margin:0 0 18px}
+.hero-v3 .lead{max-width:560px;color:#c2bdd2;font-size:clamp(14px,1.25vw,16px);line-height:2.15;margin:0 0 4px}
+
+/* hero chips — rounder, a touch bigger */
+.hero-v3 .chips{gap:9px;margin:24px 0}
+.hero-v3 .chip{padding:9px 15px;border-radius:999px;font-size:12.5px;font-weight:500;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);color:#ded9ec}
+.hero-v3 .chip svg{width:17px;height:17px;color:#bca8ff}
+
+/* CTA buttons — rounder, bigger icons, not bold (#19) */
+.hero-v3 .cta{gap:12px;margin-top:6px}
+.btn.xl{border-radius:999px !important;padding:15px 26px !important;font-size:15px !important;font-weight:600 !important}
+.btn.xl svg{width:22px;height:22px}
+.btn.lg{border-radius:999px !important;padding:13px 24px !important;font-weight:600 !important}
+
+/* hero proof — minimal, slightly bigger, reordered via markup (#20) */
+.hero-v3 .hero-proof{gap:10px 22px;margin-top:28px;font-size:12.5px;color:#a7a2b6}
+.hero-v3 .hero-proof span{gap:8px}
+.hero-v3 .hero-proof i{width:6px;height:6px;background:#8d7bff;box-shadow:0 0 10px #8d7bff}
+
+/* hero visual — launcher/client glass switch + one clean image, no dots, no float cards (#23 #24 #25) */
+.hero-visual-v3{position:relative;min-height:auto;display:flex;flex-direction:column;align-items:center;gap:16px}
+.shot-switch{position:relative;display:inline-flex;padding:5px;border-radius:999px;gap:2px;
+  background:rgba(18,17,30,.5);border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(18px);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.shot-switch .shot-tab{position:relative;z-index:2;border:0;background:transparent;cursor:pointer;
+  padding:10px 26px;border-radius:999px;font:600 14px var(--head);color:#b9b4c9;transition:color .25s}
+.shot-switch .shot-tab.on{color:#fff}
+.shot-ind{position:absolute;z-index:1;top:5px;bottom:5px;inset-inline-start:5px;width:calc(50% - 5px);
+  border-radius:999px;background:linear-gradient(135deg,#8b74f3,#6a58e6);box-shadow:0 6px 18px rgba(104,83,226,.4);
+  transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.shot-switch.is-client .shot-ind{transform:translateX(-100%)}   /* RTL: client sits to the left */
+[dir=ltr] .shot-switch.is-client .shot-ind{transform:translateX(100%)}
+.hero-shot{position:relative;width:min(100%,640px);aspect-ratio:16/10;border-radius:var(--radius-xl);overflow:hidden;
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 40px 110px rgba(0,0,0,.55),0 0 70px rgba(116,84,255,.14),inset 0 1px 0 rgba(255,255,255,.08)}
+.hero-shot .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);
+  transition:opacity .5s,transform .5s}
+.hero-shot .shot.on{opacity:1;transform:none}
+
+/* ======================================================================
+   STATS STRIP (#30-#36)
+   ====================================================================== */
+.stats-strip{padding:6px 0 26px}
+.stats-grid{gap:14px}
+.stat-glass{padding:24px 22px !important;border-radius:22px !important;                                        /* bigger boxes (#33) */
+  background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(16,15,27,.5)) !important;
+  border:1px solid var(--glass-brd) !important;backdrop-filter:blur(22px);
+  box-shadow:0 16px 44px rgba(0,0,0,.26)}
+.stat-glass b{font:800 30px var(--en) !important;color:#e4ddff;display:flex;align-items:baseline;justify-content:center;gap:7px}
+.stat-glass b em{font-style:normal;font-size:15px;font-weight:600;color:#b9b0d8}
+.stat-glass span{font-size:13px !important;color:#b0abc0 !important;margin-top:8px !important}                   /* label bigger (#32) */
+.stat-online b{color:#55e58e !important;font-weight:700 !important}                                              /* online green, lighter (#31) */
+
+/* ======================================================================
+   TRAILER (#37-#41)
+   ====================================================================== */
+.trailer-v3{display:grid;grid-template-columns:.62fr 1.15fr;align-items:center;gap:40px}
+.trailer-v3 .trailer-h{text-align:start;margin:0}
+.trailer-v3 .trailer-h h2{margin:4px 0 10px}
+.trailer-v3 .trailer-h .sub{margin-inline:0}
+.trailer-box{position:relative;padding:12px !important;border-radius:var(--radius-xl) !important;
+  max-width:720px;aspect-ratio:16/9;overflow:hidden}                                                            /* sized, not stretched (#37) */
+.trailer-box video{display:block;width:100%;height:100%;object-fit:cover;background:#05060a;border-radius:22px}
+.play-ov{position:absolute;inset:12px;border:0;cursor:pointer;border-radius:22px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:linear-gradient(180deg,rgba(10,10,20,.12),rgba(10,10,20,.5));transition:opacity .35s,backdrop-filter .35s}
+.play-ov:hover{backdrop-filter:blur(2px)}
+.play-ov.gone{opacity:0;pointer-events:none}
+.play-ic{width:84px;height:84px;display:grid;place-items:center;border-radius:50%;
+  background:linear-gradient(135deg,rgba(146,120,243,.95),rgba(111,91,229,.95));
+  box-shadow:0 18px 50px rgba(104,83,226,.5),0 0 0 10px rgba(255,255,255,.06);transition:transform .25s}
+.play-ov:hover .play-ic{transform:scale(1.08)}
+.play-ic svg{width:40px;height:40px;color:#fff;margin-inline-start:4px}
+.play-ov b{font:700 16px var(--head);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+
+/* ======================================================================
+   FEATURES (#42-#45)
+   ====================================================================== */
+.feature-grid-v3 .feat{border-radius:24px !important;padding:24px !important;
+  background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(18,16,30,.4)) !important;
+  border:1px solid rgba(255,255,255,.1) !important;backdrop-filter:blur(24px) saturate(150%) !important;
+  transition:transform .25s,border-color .25s,box-shadow .25s}
+.feature-grid-v3 .feat:hover{transform:translateY(-6px);border-color:rgba(167,139,250,.4);
+  box-shadow:0 26px 64px rgba(76,54,150,.28)}
+.feature-grid-v3 .feat .ic{width:48px;height:48px;border-radius:15px;background:rgba(167,139,250,.14);
+  border:1px solid rgba(167,139,250,.2);color:#c9bbff;display:grid;place-items:center;margin-bottom:14px}
+.feature-grid-v3 .feat .ic svg{width:24px;height:24px}
+.feature-grid-v3 .feat h3{font-size:15px;color:#f4f1ff}
+.feature-grid-v3 .feat p{font-size:12.5px;color:#aba6bb;line-height:1.95}
+
+/* ======================================================================
+   COSMETICS PREVIEW (#49 #50)
+   ====================================================================== */
+.tiles-v3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tiles-v3 .tile-v2{border-radius:26px;padding:14px;
+  background:linear-gradient(155deg,rgba(255,255,255,.07),rgba(16,14,28,.55));
+  border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(24px);
+  box-shadow:0 20px 56px rgba(0,0,0,.3)}
+.tiles-v3 .tile-v2:hover{transform:translateY(-7px);border-color:rgba(177,153,255,.5);
+  box-shadow:0 30px 70px rgba(76,54,150,.3)}
+.tiles-v3 .tile-stage{height:250px;border-radius:19px;
+  background:radial-gradient(circle at 50% 36%,rgba(126,102,220,.22),rgba(9,9,15,.12) 66%)}
+.tiles-v3 .tile-v2 .lbl{padding:16px 6px 6px}
+.tiles-v3 .tile-v2 .lbl span{font-size:16px;font-weight:600}
+.tiles-v3 .tile-v2 .lbl small{font-size:12px;color:#a79fc2}
+.tiles-v3 .tile-arrow{width:32px;height:32px;top:20px;inset-inline-end:20px;font-size:15px}
+
+.see-all{padding:15px 30px !important;font-size:16px !important;font-weight:600 !important;gap:11px}            /* bigger CTA (#50) */
+.see-all svg{width:23px;height:23px}
+.cosmetics-section .center-cta{margin-top:30px}
+
+/* ======================================================================
+   "BUILT FOR YOUR PC" — redesigned (#51)
+   ====================================================================== */
+.syspick{border-radius:var(--radius-xl);padding:40px 44px;display:grid;grid-template-columns:1.1fr .9fr;
+  align-items:center;gap:40px;position:relative;overflow:hidden}
+.syspick:before{content:"";position:absolute;inset-inline-end:-80px;top:-80px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,97,255,.22),transparent 70%);pointer-events:none}
+.syspick-txt h2{margin:6px 0 12px}
+.syspick-txt p{color:#b6b1c6;line-height:2;font-size:14px;margin:0 0 22px;max-width:520px}
+.syspick-os{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.os-badge{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(18,16,30,.5));
+  border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(16px);transition:.25s}
+.os-badge:hover{transform:translateX(-6px);border-color:rgba(167,139,250,.4)}
+[dir=ltr] .os-badge:hover{transform:translateX(6px)}
+.os-badge .os-dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,#8b74f3,#5db8ff);
+  box-shadow:0 0 14px rgba(124,97,255,.7);flex:none}
+.os-badge b{font:700 17px var(--en);color:#eee9ff}
+.os-badge small{margin-inline-start:auto;font:600 12px var(--en);color:#a79fc2;direction:ltr}
+
+/* ======================================================================
+   STEPS (#52-#57)
+   ====================================================================== */
+.steps-v3{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.steps-v3:before{display:none !important}                                                                       /* remove the connecting line (#52) */
+.steps-v3 .step{border-radius:22px !important;padding:22px 20px !important;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(16,15,27,.5)) !important;
+  border:1px solid rgba(255,255,255,.1) !important;backdrop-filter:blur(22px) !important;transition:.25s}
+.steps-v3 .step:hover{transform:translateY(-6px);border-color:rgba(167,139,250,.4);box-shadow:0 24px 56px rgba(76,54,150,.26)}
+.steps-v3 .step .n::before{content:none !important}   /* site.css adds counter(s); we show our own "0X" text */
+.steps-v3 .step .n{counter-increment:none;position:static;width:auto;height:auto;background:none;margin:0 0 14px;
+  font:800 26px var(--en);line-height:1;
+  background:linear-gradient(135deg,#c3b2ff,#7c67ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps-v3 .step h3{font-size:15px;margin:0 0 7px;color:#f3f0ff}
+.steps-v3 .step p{font-size:12.5px;line-height:1.85;color:#a9a3bb}
+
+/* ======================================================================
+   COMMUNITY / LEADERBOARD (#59 #60)
+   ====================================================================== */
+.lb-v3{border-radius:26px !important;padding:16px !important;max-width:860px;margin:0 auto}
+.lb-v3 .lb-row{border-radius:16px;padding:14px 18px;margin:4px 0;transition:.2s}
+.lb-v3 .lb-row:hover{background:rgba(255,255,255,.04)}
+.lb-v3 .lb-row.top{background:linear-gradient(135deg,rgba(167,139,250,.12),rgba(167,139,250,.03));
+  border:1px solid rgba(167,139,250,.18)}
+.lb-v3 .lb-rank{min-width:40px;font-size:19px}
+.lb-v3 .lb-name{font-size:15px;font-weight:500}
+.lb-v3 .lb-time{font-size:13px;color:#b1aac6}
+.lb-you{display:flex;align-items:center;gap:14px;margin-top:10px;padding:15px 18px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(93,184,255,.14),rgba(124,97,255,.08));
+  border:1px solid rgba(124,151,255,.3);font-weight:600}
+.lb-you .lb-rank{min-width:40px;color:#7fd0ff}
+.lb-you .lb-name{flex:1;color:#eef1ff}
+.lb-you .lb-time{color:#cdd6ff}
+.lb-you-empty{justify-content:center;color:#b7b2c8;font-weight:500;font-size:13px}
+
+/* ======================================================================
+   FAQ (#61 #62) — mostly via .eyebrow-chip + .big-h
+   ====================================================================== */
+.qa.glass-card{border-radius:20px !important;padding:22px !important}
+.qa .qm{background:linear-gradient(135deg,rgba(146,120,243,.25),rgba(111,91,229,.15));
+  border:1px solid rgba(167,139,250,.3);color:#d4c7ff}
+
+/* banner */
+.banner-v2{border-radius:var(--radius-xl) !important}
+
+/* ======================================================================
+   FOOTER — minimal, glassy, dark, tidy padding (#64)
+   ====================================================================== */
+.foot{padding:26px 0 22px}
+.foot .fcard{border-radius:var(--radius-xl) !important;padding:30px 34px !important;
+  background:linear-gradient(160deg,rgba(20,19,32,.55),rgba(11,11,19,.62)) !important;
+  border:1px solid rgba(255,255,255,.08) !important;
+  backdrop-filter:blur(26px) saturate(150%) !important;
+  box-shadow:0 22px 70px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.05) !important;position:relative;overflow:hidden}
+.foot .fdragon{display:none}                                                                                    /* drop the heavy dragon art */
+.foot .fgrid{gap:40px}
+.foot h4{color:#e4ddff;font-weight:600;margin-bottom:12px}
+.foot .about p{color:#a7a2b6;line-height:2;font-size:12.5px}
+.foot a{color:#a7a2b6;font-size:13px}
+.foot a:hover{color:#d4c6ff}
+.foot .brand>img{width:42px !important;height:42px !important}
+.donate-card{border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.foot .socials a{border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.foot .fbottom{border-top:1px solid rgba(255,255,255,.07);padding-top:18px;margin-top:22px;
+  display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.foot .fbottom .legal{flex-basis:100%;color:#817c90;font-size:11px}
+.litebtn{border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);
+  padding:5px 12px;color:#b7b2c6;font-size:11px;cursor:pointer}
+
+/* ======================================================================
+   RESPONSIVE
+   ====================================================================== */
+@media(max-width:1000px){
+  .hero-v3-grid{grid-template-columns:1fr;gap:30px}
+  .trailer-v3{grid-template-columns:1fr;gap:22px}
+  .trailer-v3 .trailer-h{text-align:center}
+  .trailer-v3 .trailer-h .sub{margin-inline:auto}
+  .syspick{grid-template-columns:1fr;gap:26px}
+  .steps-v3{grid-template-columns:repeat(3,1fr)}
+  .tiles-v3{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+}
+@media(max-width:760px){
+  .top{padding:9px 0 !important}
+  .top .bar{width:calc(100% - 18px) !important;border-radius:26px !important;padding:8px 12px !important}
+  .brand>img{width:40px !important;height:40px !important}
+  .brand .bt b{font-size:17px !important}
+  .nav{top:calc(100% + 10px);inset-inline:10px;border-radius:22px !important;background:rgba(12,11,20,.96) !important}
+  .nav a{font-size:15px !important}
+  .hero-v3{padding:36px 0 22px}
+  .hero-v3 h1{font-size:38px !important}
+  .hero-shot{width:100%;aspect-ratio:16/10}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat-glass{padding:16px !important}
+  .stat-glass b{font-size:23px !important}
+  .tiles-v3{grid-template-columns:1fr 1fr;gap:10px}
+  .tiles-v3 .tile-stage{height:180px}
+  .steps-v3{grid-template-columns:1fr 1fr}
+  .syspick{padding:24px}
+  .play-ic{width:66px;height:66px}
+  .play-ic svg{width:30px;height:30px}
+  .acct-meta b{font-size:13px}
+  .foot .fcard{padding:20px !important}
+  .foot .fbottom{justify-content:center;text-align:center}
+}
+@media(max-width:430px){
+  .hero-v3 h1{font-size:32px !important}
+  .tiles-v3{grid-template-columns:1fr}
+  .steps-v3{grid-template-columns:1fr}
+  .nav a svg{width:20px;height:20px}
+}
+
+/* light mode: no blur (keep the glass readable on weak devices) */
+.lite .top .bar,.lite .glass-panel,.lite .glass-card,.lite .card,.lite .shot-switch,.lite .os-badge,.lite .feat,.lite .step{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+
+/* ============================================================================
+   v1.3.1 — LIQUID GLASS pass
+   Rounder, glassier, bigger buttons, centered. Install guide + footer redesigned.
+   ============================================================================ */
+:root{
+  --liq:linear-gradient(165deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 42%,rgba(16,15,27,.5));
+  --liq-brd:rgba(255,255,255,.16);
+  --sheen:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.18);
+}
+
+/* shared liquid-glass surface */
+.glass-panel,.glass-card,.card,.stat-glass,.tiles-v3 .tile-v2,.os-badge,.feature-grid-v3 .feat,.steps-v3 .step,.lb-v3{
+  background:var(--liq) !important;
+  border:1px solid var(--liq-brd) !important;
+  backdrop-filter:blur(30px) saturate(185%) !important;
+  -webkit-backdrop-filter:blur(30px) saturate(185%) !important;
+  box-shadow:0 26px 70px rgba(0,0,0,.34),var(--sheen) !important;
+}
+
+/* ---- HEADER: rounded nav box, bigger liquid buttons, centered (#nav box) ---- */
+.top .bar{gap:14px}
+.nav{padding:5px !important;border-radius:999px;background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(20px) saturate(160%);
+  box-shadow:var(--sheen);align-items:center}
+.nav a{padding:11px 17px !important;font-size:14px !important}
+.nav a svg{width:22px;height:22px}
+
+.end .btn,.end .btn.icon{position:relative;overflow:hidden}
+.end .btn.icon{width:50px !important;height:50px !important}
+.langbtn,.cartbtn{background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.14) !important;
+  box-shadow:var(--sheen)}
+
+/* liquid-glass buttons (shared sheen + hover lift) */
+.liq-btn,.btn.pri,.btn.xl,.btn.lg,.see-all,.reg-btn{position:relative;overflow:hidden}
+.liq-btn:before,.btn.pri:before,.btn.xl:before,.btn.lg:before,.see-all:before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 48%);opacity:.9}
+.login-btn{border-radius:999px !important;padding:11px 20px !important;font-weight:600 !important;
+  background:rgba(255,255,255,.07) !important;border:1px solid rgba(255,255,255,.16) !important;
+  box-shadow:var(--sheen);gap:8px;min-height:46px}
+.login-btn svg{width:19px;height:19px}
+.signup-btn{border-radius:999px !important;padding:11px 22px !important;font-weight:700 !important;min-height:46px;
+  background:linear-gradient(135deg,#9a80ff,#6d5bf0) !important;border:1px solid rgba(190,170,255,.55) !important;
+  box-shadow:0 12px 28px rgba(104,83,226,.4),var(--sheen) !important}
+.login-btn:hover,.signup-btn:hover{transform:translateY(-2px)}
+
+/* ---- all buttons: bigger, rounder, liquid ---- */
+.btn{border-radius:999px !important}
+.btn.xl{padding:16px 30px !important;font-size:15.5px !important;min-height:56px}
+.btn.lg{padding:14px 26px !important;min-height:52px}
+.hero-v3 .chip{box-shadow:var(--sheen)}
+
+/* ---- centering polish ---- */
+.sec-h{margin-inline:auto}
+.center-cta{display:flex;justify-content:center}
+.cta{align-items:center}
+.hero-v3-grid{align-items:center}
+
+/* ============================================================================
+   INSTALL GUIDE (steps) — fully redesigned, premium liquid glass, centered
+   ============================================================================ */
+.steps-v3{grid-template-columns:repeat(5,1fr);gap:16px;margin-top:6px}
+.steps-v3 .step{display:flex;flex-direction:column;align-items:center;text-align:center;
+  border-radius:26px !important;padding:30px 20px 24px !important;position:relative;isolation:isolate;overflow:visible}
+.steps-v3 .step:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;
+  background:radial-gradient(130% 80% at 50% 0%,rgba(141,123,255,.22),transparent 60%);opacity:.9}
+.steps-v3 .step .n{width:62px;height:62px;margin:0 auto 18px !important;display:grid;place-items:center;
+  border-radius:50%;font:800 24px var(--en) !important;color:#fff !important;-webkit-text-fill-color:#fff !important;
+  background:linear-gradient(145deg,#9a80ff,#6a58e6) !important;
+  box-shadow:0 14px 34px rgba(104,83,226,.5),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 8px rgba(0,0,0,.25);
+  position:relative}
+.steps-v3 .step .n:after{content:"";position:absolute;inset:-6px;border-radius:50%;
+  border:1px solid rgba(167,139,250,.3)}
+.steps-v3 .step h3{font-size:16px !important;margin:0 0 8px !important;color:#f5f2ff}
+.steps-v3 .step p{font-size:12.5px !important;line-height:1.85 !important;color:#aba5bd !important;max-width:200px}
+.steps-v3 .step:hover{transform:translateY(-8px)}
+
+/* ============================================================================
+   FOOTER — fully redesigned: centered, minimal, liquid glass
+   ============================================================================ */
+.foot{padding:40px 0 28px}
+.foot .fcard{border-radius:36px !important;padding:44px 40px 26px !important;text-align:center;
+  background:var(--liq) !important;border:1px solid var(--liq-brd) !important;
+  backdrop-filter:blur(34px) saturate(180%) !important;box-shadow:0 30px 90px rgba(0,0,0,.4),var(--sheen) !important}
+.foot .fdragon{display:none}
+/* top: centered brand + tagline */
+.foot .fgrid{display:flex;flex-direction:column;align-items:center;gap:22px}
+.foot .about{display:flex;flex-direction:column;align-items:center;max-width:620px;grid-column:auto}
+.foot .about .brand{justify-content:center;margin-bottom:6px}
+.foot .about p{text-align:center;color:#b2adc2;font-size:13.5px;line-height:2}
+.foot .donate-card{margin-top:4px;border-radius:999px;padding:12px 22px;max-width:max-content;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:var(--sheen)}
+/* the three link columns become one centered inline row */
+.foot .fgrid>div:not(.about){display:flex;flex-direction:column;align-items:center}
+.foot .fgrid>div:not(.about) h4{margin-bottom:10px;font-size:14px}
+.foot .fgrid>div:not(.about) ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}
+.foot .fgrid .socials{justify-content:center}
+.foot .socials a{border-radius:999px;padding:9px 16px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);box-shadow:var(--sheen)}
+/* a tidy divider row of all footer links, centered */
+.foot .fbottom{flex-direction:column;align-items:center;text-align:center;gap:10px;
+  border-top:1px solid rgba(255,255,255,.08);margin-top:26px;padding-top:22px}
+.foot .fbottom .made,.foot .fbottom .cr{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap}
+.foot .fbottom .legal{flex-basis:auto;max-width:620px;color:#817c92;font-size:11px}
+.litebtn{border-radius:999px;box-shadow:var(--sheen)}
+
+/* ---- responsive for the new footer / steps ---- */
+@media(max-width:1000px){.steps-v3{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+  .nav{padding:10px !important;border-radius:22px !important}
+  .steps-v3{grid-template-columns:1fr 1fr;gap:12px}
+  .steps-v3 .step{padding:22px 14px 18px !important}
+  .steps-v3 .step .n{width:52px;height:52px;font-size:21px !important}
+  .foot .fcard{padding:30px 20px 20px !important;border-radius:28px !important}
+  .foot .fgrid>div:not(.about) ul{gap:6px 14px}
+  .end .btn.icon{width:46px !important;height:46px !important}
+  .login-btn span{display:none}
+  .login-btn{padding:11px !important;width:46px;justify-content:center}
+}
+@media(max-width:430px){.steps-v3{grid-template-columns:1fr}}
+
+/* ============================================================================
+   v1.3.2 — cosmetics tiles (full-width image) + footer columns (not stacked)
+   ============================================================================ */
+/* ---- cosmetic tiles: full-bleed rounded image, centered name ---- */
+.tiles-v3{gap:20px}
+.tiles-v3 .tile-v2{padding:10px !important;overflow:hidden;border-radius:30px !important;text-align:center;
+  background:var(--liq) !important;border:1px solid var(--liq-brd) !important;
+  box-shadow:0 26px 70px rgba(0,0,0,.34),var(--sheen) !important}
+.tiles-v3 .tile-stage{width:100%;aspect-ratio:1;height:auto;border-radius:22px !important;overflow:hidden;margin:0;
+  background:radial-gradient(circle at 50% 40%,rgba(136,111,255,.3),rgba(9,9,15,.2) 70%) !important;
+  border:1px solid rgba(255,255,255,.1)}
+.tiles-v3 .tile-stage .nv,.tiles-v3 .tile-stage .nv-static{width:100%;height:100%}
+.tiles-v3 .tile-stage .nv-static img{width:100%;height:100%;object-fit:cover}   /* image fills the full width */
+.tiles-v3 .tile-v2 .lbl{align-items:center;text-align:center;padding:14px 10px 10px !important;gap:5px}
+.tiles-v3 .tile-v2 .lbl span{font-size:17px !important;font-weight:700 !important;color:#f6f3ff}
+.tiles-v3 .tile-v2 .lbl small{font-size:12.5px !important;color:#ab9fd0;
+  background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.22);
+  padding:3px 12px;border-radius:999px;margin-top:3px}
+.tiles-v3 .tile-arrow{top:22px;inset-inline-end:22px;background:rgba(10,9,18,.5);
+  border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.tiles-v3 .tile-v2:hover .tile-stage .nv-static img{transform:scale(1.04);transition:transform .4s}
+
+/* ---- footer: real side-by-side columns, like a normal site ---- */
+.foot .fcard{text-align:start !important;padding:40px 44px 24px !important}
+.foot .fgrid{display:grid !important;grid-template-columns:1.7fr 1fr 1fr 1.25fr;gap:34px !important;
+  align-items:start;text-align:start}
+.foot .about{align-items:flex-start !important;max-width:none}
+.foot .about .brand{justify-content:flex-start !important;margin-bottom:10px}
+.foot .about p{text-align:start !important}
+.foot .donate-card{align-self:flex-start;margin-top:8px}
+.foot .fgrid>div:not(.about){align-items:flex-start !important}
+.foot .fgrid>div:not(.about) h4{text-align:start}
+.foot .fgrid>div:not(.about) ul{display:block !important;text-align:start}
+.foot .fgrid>div:not(.about) ul li{margin:9px 0}
+.foot .fgrid .socials{flex-direction:column;align-items:stretch;gap:9px}
+.foot .socials a{justify-content:flex-start}
+.foot .fbottom{flex-direction:row !important;flex-wrap:wrap;justify-content:space-between !important;
+  align-items:center;text-align:start;gap:10px 18px}
+.foot .fbottom .legal{flex-basis:100%;text-align:start}
+
+@media(max-width:860px){
+  .foot .fgrid{grid-template-columns:1fr 1fr}
+  .foot .about{grid-column:1/-1}
+}
+@media(max-width:560px){
+  .foot .fgrid{grid-template-columns:1fr}
+  .foot .fbottom{flex-direction:column !important;text-align:center}
+  .foot .fbottom .legal{text-align:center}
+}
+
+/* ============================================================================
+   v1.3.3 — shop page: Rubika notice + premium full-width product cards
+   ============================================================================ */
+.shop-notice{display:flex;align-items:center;gap:18px;border-radius:24px;padding:20px 24px;margin:4px auto 26px;
+  width:min(900px,100%);background:var(--liq);border:1px solid rgba(244,114,182,.28);
+  box-shadow:0 22px 60px rgba(0,0,0,.3),var(--sheen)}
+.shop-notice-ic{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:16px;
+  background:linear-gradient(135deg,rgba(244,114,182,.3),rgba(167,139,250,.22));
+  border:1px solid rgba(244,114,182,.35);color:#ffd0ea}
+.shop-notice-ic svg{width:26px;height:26px}
+.shop-notice-tx{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.shop-notice-tx>b{font-size:15px;color:#fdeef6}
+.shop-notice-tx span{font-size:13px;color:#c9c2d6;line-height:1.8}
+.shop-notice-tx .rb{color:#ff9ad4;font-family:var(--en);direction:ltr;unicode-bidi:isolate}
+.shop-notice-btn{flex:none;border-radius:999px !important;padding:13px 22px !important;min-height:48px;
+  background:linear-gradient(135deg,#f472b6,#a855f7) !important;border:1px solid rgba(244,114,182,.5) !important;
+  box-shadow:0 12px 28px rgba(168,85,247,.4),var(--sheen) !important}
+
+/* product cards — premium glass, full-width rounded image */
+.shop-page #shopGrid{gap:20px}
+.shop-page .item{border-radius:28px !important;overflow:hidden;padding:10px !important;
+  background:var(--liq) !important;border:1px solid var(--liq-brd) !important;
+  box-shadow:0 24px 64px rgba(0,0,0,.32),var(--sheen) !important;transition:transform .25s,border-color .25s,box-shadow .25s}
+.shop-page .item:hover{transform:translateY(-6px);border-color:rgba(177,153,255,.45);box-shadow:0 32px 74px rgba(76,54,150,.3) !important}
+.shop-page .item .stage{position:relative;width:100%;aspect-ratio:1;border-radius:22px !important;overflow:hidden;
+  background:radial-gradient(circle at 50% 40%,rgba(136,111,255,.3),rgba(9,9,15,.2) 70%) !important;
+  border:1px solid rgba(255,255,255,.1)}
+.shop-page .item .stage .nv,.shop-page .item .stage .nv-static{width:100%;height:100%}
+.shop-page .item .stage .nv-static img{width:100%;height:100%;object-fit:cover}
+.shop-page .item:hover .stage .nv-static img{transform:scale(1.05);transition:transform .45s}
+.shop-page .item .body{padding:16px 12px 12px !important;text-align:center}
+.shop-page .item .body h3{font-size:16px;margin:0}
+.shop-page .item .en-t{display:block;font:600 11px var(--en);color:#9b93b4;margin-top:2px}
+.shop-page .item .prices{justify-content:center;margin:10px 0 12px}
+.shop-page .item .acts{justify-content:center}
+.shop-page .item .acts .btn.block{width:100%;border-radius:999px !important;min-height:46px;font-weight:600 !important}
+.shop-page .item .tag{backdrop-filter:blur(8px)}
+.shop-page .saleband{display:none}
+
+@media(max-width:760px){
+  .shop-notice{flex-direction:column;text-align:center;padding:20px}
+  .shop-notice-tx{align-items:center}
+  .shop-notice-btn{width:100%;justify-content:center}
+}
+
+/* ============================================================================
+   v1.3.4 — sticky header, no strip behind it, hero tightened, exact-centered products
+   ============================================================================ */
+/* sticky needs the body NOT to be a scroll container: site-v2 set overflow-x:hidden, clip keeps the same effect without breaking sticky */
+html,body{overflow-x:clip !important}
+body{overflow-y:visible !important}
+.top{position:sticky !important;top:0 !important;z-index:60 !important;
+  background:transparent !important;border:0 !important;box-shadow:none !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important}   /* the full-width blur strip behind the header is gone */
+.top .bar{transition:box-shadow .3s,background .3s}
+
+/* products / tiles: the gif sits exactly in the middle of its box, no zoom, no offset */
+.nv-static,.tile-stage .nv,.item .stage .nv{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;
+  display:flex !important;align-items:center;justify-content:center;margin:0 !important}
+.nv-static img,.nv-static img.still,.nv-static img.still.anim{position:absolute !important;inset:0 !important;top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;
+  width:100% !important;height:100% !important;max-width:none !important;margin:0 !important;
+  object-fit:contain !important;object-position:center center !important;transform:none !important}
+.tiles-v3 .tile-v2:hover .tile-stage .nv-static img,.shop-page .item:hover .stage .nv-static img{transform:none !important}
+.tiles-v3 .tile-stage,.shop-page .item .stage{flex:0 0 auto !important;aspect-ratio:1/1 !important;height:auto !important;min-height:0 !important;max-height:none !important}
+
+/* ---- hero: bigger image, moved up, no empty band above it ---- */
+.hero-v3{padding:34px 0 34px !important}
+.hero-v3-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) !important;align-items:start !important;gap:46px !important}
+.hero-v3 .hero-txt{padding-top:58px}
+.hero-visual-v3{align-self:start;gap:18px;margin-top:0;padding-top:0;min-height:0}
+.hero-shot{width:100% !important;max-width:800px;aspect-ratio:1500/925 !important;border-radius:30px !important}
+.hero-shot .shot{object-fit:cover;object-position:center top}
+
+/* ---- launcher / client switch: bigger, centered, nicer ---- */
+.shot-switch{display:grid !important;grid-template-columns:1fr 1fr;gap:0 !important;padding:6px !important;
+  background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(16,15,27,.55)) !important;
+  border:1px solid rgba(255,255,255,.16) !important;backdrop-filter:blur(22px) saturate(170%) !important;
+  box-shadow:0 14px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.2) !important}
+.shot-switch .shot-tab{min-width:160px;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;
+  padding:14px 30px !important;font:700 16.5px var(--head) !important;letter-spacing:.2px;color:#bdb7cc}
+.shot-switch .shot-tab svg{width:21px;height:21px;flex:none;opacity:.85}
+.shot-switch .shot-tab.on{color:#fff}
+.shot-switch .shot-tab.on svg{opacity:1}
+.shot-ind{top:6px !important;bottom:6px !important;inset-inline-start:6px !important;width:calc(50% - 6px) !important;
+  background:linear-gradient(135deg,#9a80ff,#6a58e6) !important;
+  box-shadow:0 8px 22px rgba(104,83,226,.5),inset 0 1px 0 rgba(255,255,255,.35) !important}
+
+@media(max-width:1000px){
+  .hero-v3-grid{grid-template-columns:1fr !important}
+  .hero-v3 .hero-txt{padding-top:0}
+}
+@media(max-width:560px){
+  .shot-switch .shot-tab{min-width:0;padding:12px 18px !important;font-size:15px !important}
+}
+/* tile grows with its square image + label (nothing clipped) */
+.tiles-v3 .tile-v2{height:auto !important;min-height:0 !important;aspect-ratio:auto !important;display:flex !important;flex-direction:column !important;align-items:stretch !important}
+.tiles-v3 .tile-v2 .lbl{position:static !important;display:flex !important;flex-direction:column;align-items:center;flex:none}
+
+/* ============================================================================
+   v1.3.5 — shop polish: bigger showcase cards, clean badges, glowing notice
+   ============================================================================ */
+.shop-page .pagehead-v2 .eyebrow-chip{display:inline-flex !important;width:max-content !important;max-width:none;margin:0 auto 16px !important}
+.shop-page .pagehead-v2 h1{font-size:clamp(36px,4.6vw,60px)}
+
+/* notice: animated gradient edge so nobody misses it */
+.shop-notice{position:relative;isolation:isolate;border:0 !important}
+.shop-notice:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:-1;
+  background:linear-gradient(120deg,#f472b6,#a855f7,#6366f1,#f472b6);background-size:300% 100%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:nexEdge 6s linear infinite}
+@keyframes nexEdge{to{background-position:300% 0}}
+.shop-notice-tx>b{font-size:16px}
+.shop-notice-tx span{font-size:13.5px}
+
+/* category tabs: bigger liquid pills */
+.shop-page .shopbar{padding:6px;border-radius:999px;gap:4px;background:var(--liq);border:1px solid var(--liq-brd);
+  backdrop-filter:blur(22px) saturate(170%);box-shadow:0 14px 40px rgba(0,0,0,.3),var(--sheen);width:max-content;max-width:100%;margin-inline:auto}
+.shop-page .shopbar .tab{border-radius:999px !important;padding:12px 22px !important;font-size:14.5px !important;font-weight:600 !important;border:0 !important}
+.shop-page .shopbar .tab.on{background:linear-gradient(135deg,#9a80ff,#6a58e6) !important;color:#fff !important;
+  box-shadow:0 8px 22px rgba(104,83,226,.45),inset 0 1px 0 rgba(255,255,255,.3) !important}
+
+/* showcase grid: 3 large cards per row */
+.shop-page #shopGrid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:18px !important;margin-top:26px}
+.shop-page .item{padding:12px !important;border-radius:32px !important}
+.shop-page .item .stage{border-radius:24px !important}
+.shop-page .item .livebadge{display:none !important}                      /* every product is animated now: the badge was just clutter */
+.shop-page .item .stage .tag{top:14px !important;inset-inline-end:14px !important;inset-inline-start:auto !important;
+  border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:600;background:rgba(10,9,18,.55);
+  border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);color:#e9e4ff}
+.shop-page .item .stage .off{border-radius:999px !important;padding:6px 12px !important;font-weight:700;
+  background:linear-gradient(135deg,#9a80ff,#6a58e6) !important;box-shadow:0 6px 16px rgba(104,83,226,.45)}
+.shop-page .item .body{padding:18px 10px 8px !important}
+.shop-page .item .body h3{font-size:18px !important;font-weight:700 !important}
+.shop-page .item .en-t{font-size:11.5px;margin-top:4px;letter-spacing:.3px}
+.shop-page .item .prices,.shop-page .item .price{justify-content:center;margin:12px 0 14px !important}
+.shop-page .item .acts .btn.block{min-height:50px;font-size:15px !important}
+
+@media(max-width:1000px){.shop-page #shopGrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:16px !important}}
+@media(max-width:560px){
+  .shop-page #shopGrid{grid-template-columns:1fr !important}
+  .shop-page .shopbar{border-radius:22px;width:100%;flex-wrap:wrap;justify-content:center}
+  .shop-page .shopbar .tab{padding:10px 16px !important;font-size:13.5px !important}
+}
+/* equal-height cards in a row, button always at the bottom */
+.shop-page #shopGrid{align-items:stretch !important}
+.shop-page .item{display:flex !important;flex-direction:column}
+.shop-page .item .body{flex:1;display:flex;flex-direction:column;align-items:center}
+.shop-page .item .acts{margin-top:auto;width:100%}
+/* small phones: logo only in the header so nothing overlaps */
+@media(max-width:440px){
+  .top .brand .bt{display:none !important}
+  .top .bar{gap:8px !important}
+  .end{gap:6px !important}
+}
+
+/* 4 per row: slightly tighter card padding/type so everything still breathes */
+.shop-page .item{padding:10px !important;border-radius:28px !important}
+.shop-page .item .stage{border-radius:20px !important}
+.shop-page .item .body h3{font-size:16px !important}
+.shop-page .item .acts .btn.block{min-height:46px;font-size:14px !important}
+@media(max-width:1200px){.shop-page #shopGrid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@media(max-width:1000px){.shop-page #shopGrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media(max-width:560px){.shop-page #shopGrid{grid-template-columns:1fr !important}}
+
+/* ============================================================================
+   v1.4 — PERFORMANCE (same look, much smoother)
+   Live backdrop blur is kept only where content actually scrolls underneath it (header, open drawer/modal).
+   Everywhere else the card sits on a calm dark gradient, so blurring it every frame cost a lot and changed nothing.
+   ============================================================================ */
+.card,.chip,.eyebrow-chip,.feature-grid-v3 .feat,.foot .fcard,.glass-card,.glass-panel,.hero-badge,.hero-float-card,.hero-visual .tabs,.hero-window,
+.item .tag,.lb-row,.lb-v3,.livebadge,.nav,.nv-preview-pending .pending-caption,.os-badge,.play-ov,.play-ov:hover,
+.shop-page .item .stage .tag,.shop-page .item .tag,.shop-page .shopbar,.shot-switch,.stat-glass,.steps-v3 .step,.tab,.tile .lbl,
+.tiles-v3 .tile-arrow,.tiles-v3 .tile-v2,.top,.shop-notice,.syspick,.shop-page .item,.reg-btn,.login-btn,.cartbtn,.langbtn,.acct-chip{
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+.modal .card,.drawer{backdrop-filter:blur(22px) saturate(150%) !important;-webkit-backdrop-filter:blur(22px) saturate(150%) !important}
+.top .bar{backdrop-filter:blur(22px) saturate(160%) !important;-webkit-backdrop-filter:blur(22px) saturate(160%) !important}
+/* glass surfaces get a touch more body so they read exactly as before without the live blur */
+.glass-panel,.glass-card,.card,.stat-glass,.tiles-v3 .tile-v2,.os-badge,.feature-grid-v3 .feat,.steps-v3 .step,.lb-v3,.shop-page .item,.shop-notice,.foot .fcard{
+  background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(255,255,255,.035) 42%,rgba(14,13,24,.72)) !important}
+
+/* no per-frame repaint work in the background */
+.grad{animation:none !important;background-size:100% 100% !important}
+.bgfx{filter:none !important}
+.bgfx .orb{animation:none !important;will-change:auto !important}
+.bgfx .drg img,.sdrg{animation:none !important}
+.bgfx .drg{will-change:auto !important}
+
+/* smooth, cheap hover lifts */
+.shop-page .item,.tiles-v3 .tile-v2,.feature-grid-v3 .feat,.steps-v3 .step,.stat-glass,.os-badge{transition:transform .25s ease,border-color .25s ease !important}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+/* ============================================================================
+   v1.4 — HEADER: thin brand, version tucked under it, gliding nav pill, flags, cart
+   ============================================================================ */
+@font-face{font-family:'Exo2';src:url("../fonts/Exo2-Medium-latin.woff2") format('woff2');font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0020-007E}
+.brand{gap:11px !important}
+.brand .bt{display:flex !important;flex-direction:column !important;align-items:flex-start !important;justify-content:center;gap:3px !important;direction:ltr;line-height:1 !important}
+.brand .bt b{font:500 21px/1 'Exo2',var(--en) !important;letter-spacing:.4px !important;color:#f4f1ff}
+.brand .bt b span{font-weight:500 !important;color:#b9a6ff}
+.brand .ver{margin:0 !important;padding:2px 8px !important;font:600 9.5px/1.5 var(--en) !important;letter-spacing:.4px}
+
+/* gliding pill behind the hovered / current page */
+@media(min-width:861px){.nav{position:relative !important}}
+.nav-pill{position:absolute;top:0;left:0;z-index:0;border-radius:999px;pointer-events:none;opacity:0;
+  background:linear-gradient(135deg,rgba(154,128,255,.34),rgba(106,88,230,.24));
+  border:1px solid rgba(190,170,255,.38);box-shadow:0 6px 18px rgba(104,83,226,.32),inset 0 1px 0 rgba(255,255,255,.22);will-change:transform}
+.nav-pill.ready{transition:transform .42s cubic-bezier(.34,1.25,.5,1),width .42s cubic-bezier(.34,1.25,.5,1),height .3s ease,opacity .2s ease}
+.nav a{position:relative;z-index:1;background:transparent !important;transition:color .25s ease}
+.nav a:hover,.nav a.on{background:transparent !important;color:#fff !important}
+.nav a.on svg,.nav a:hover svg{opacity:1}
+
+/* language button: flag + code */
+.langbtn{width:auto !important;min-width:50px;height:50px;padding:0 14px !important;gap:8px;display:inline-flex !important;align-items:center;justify-content:center}
+.langbtn .flag{width:24px;height:16px;border-radius:4px;overflow:hidden;flex:none;display:block;
+  box-shadow:0 0 0 1px rgba(255,255,255,.22),0 2px 6px rgba(0,0,0,.35)}
+.langbtn .flag svg{width:100%;height:100%;display:block}
+.langbtn b{font:600 12.5px var(--en) !important;letter-spacing:.6px;color:#e8e3f7}
+
+/* shopping cart */
+.cartbtn svg{width:24px !important;height:24px !important;color:#e1d7ff}
+
+@media(max-width:860px){
+  .nav-pill{display:none}
+  .nav a.on{background:rgba(167,139,250,.16) !important}
+}
+@media(max-width:760px){
+  .langbtn{height:46px;min-width:46px;padding:0 10px !important;gap:6px}
+  .langbtn b{display:none}
+}
+@media(min-width:861px){.nav a,.nav a.on,.nav a:hover{border-color:transparent !important;box-shadow:none !important;outline:none}}
+
+/* ============================================================================
+   v1.4.1 — HOME: stats, cosmetic tiles, syspick, download banner, footer
+   ============================================================================ */
+/* the "cosmetic store" eyebrow, much bigger */
+.eyebrow-xl{font-size:17px !important;padding:12px 26px !important;gap:10px !important;letter-spacing:.2px;
+  border-width:1.5px !important;box-shadow:0 10px 30px rgba(118,92,240,.28),inset 0 1px 0 rgba(255,255,255,.14) !important}
+.eyebrow-xl svg{width:21px;height:21px;flex:none}
+.eyebrow-xl:before{display:none !important}
+#home-cos .xl-h,.sec-h .eyebrow-xl + .xl-h{font-size:clamp(40px,5vw,68px) !important;margin-top:16px !important}
+
+/* stats strip */
+.stats-v4{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:16px !important}
+.stats-v4 .stat-glass{position:relative;overflow:hidden;display:flex !important;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:26px 18px 24px !important;border-radius:28px !important;min-height:150px;
+  background:linear-gradient(160deg,rgba(40,33,72,.82),rgba(17,15,30,.9)) !important;border:1px solid rgba(176,156,255,.16) !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07) !important;transition:transform .3s ease,border-color .3s ease}
+.stats-v4 .stat-glass:after{content:"";position:absolute;inset-inline:22%;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#9c84ff,transparent);opacity:.8}
+.stats-v4 .stat-glass:hover{transform:translateY(-4px);border-color:rgba(176,156,255,.38) !important}
+.stats-v4 .st-ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;margin-bottom:12px;
+  background:linear-gradient(135deg,rgba(150,124,255,.26),rgba(92,184,255,.14));border:1px solid rgba(176,156,255,.3);color:#cdbfff}
+.stats-v4 .st-ic svg{width:21px;height:21px}
+.stats-v4 .stat-glass b{font:700 32px/1.1 var(--en) !important;font-variant-numeric:tabular-nums;letter-spacing:.3px;
+  background:linear-gradient(180deg,#fff,#c9bcff);-webkit-background-clip:text;background-clip:text;color:transparent !important;display:inline-flex !important;align-items:center;gap:10px}
+.stats-v4 .stat-online b{min-width:3ch;justify-content:center}
+.stats-v4 .stat-glass > span{font-size:13.5px !important;color:#b5afc8 !important;margin-top:9px !important;line-height:1.7}
+.stats-v4 .live-dot{width:10px;height:10px;border-radius:50%;background:#34e07a;box-shadow:0 0 0 4px rgba(52,224,122,.18);flex:none;animation:nexLive 2s ease-in-out infinite}
+@keyframes nexLive{50%{opacity:.35}}
+
+/* cosmetic tiles: rounder, the name sits on the image itself (no box) */
+.tiles-v3{gap:22px !important}
+.tiles-v3 .tile-v2.tile{position:relative !important;padding:0 !important;border-radius:36px !important;overflow:hidden !important;display:block !important;
+  background:#0d0b17 !important;border:1px solid rgba(176,156,255,.18) !important;box-shadow:0 18px 40px rgba(0,0,0,.35) !important;isolation:isolate}
+.tiles-v3 .tile-v2.tile:hover{transform:translateY(-6px);border-color:rgba(176,156,255,.48) !important;box-shadow:0 24px 50px rgba(76,52,190,.35) !important}
+.tiles-v3 .tile-v2.tile .tile-stage{display:block !important;position:relative !important;width:100% !important;aspect-ratio:1/1 !important;border-radius:0 !important;margin:0 !important;border:0 !important}
+.tiles-v3 .tile-v2.tile .tile-stage:after{content:"";position:absolute;inset:auto 0 0 0;height:24%;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(9,7,17,0),rgba(9,7,17,.78))}
+.tiles-v3 .tile-v2.tile .lbl{position:absolute !important;inset:auto 0 0 0 !important;z-index:3;display:flex !important;flex-direction:row !important;align-items:baseline !important;justify-content:center !important;
+  gap:8px !important;padding:0 16px 15px !important;margin:0 !important;background:none !important;border:0 !important;box-shadow:none !important;
+  text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
+.tiles-v3 .tile-v2.tile .lbl span{font-size:18px !important;font-weight:700 !important;color:#fff !important}
+.tiles-v3 .tile-v2.tile .lbl small{font-size:13px !important;color:#cbbdff !important;background:none !important;border:0 !important;padding:0 !important;box-shadow:none !important}
+.tiles-v3 .tile-v2.tile .lbl small:before{content:"·";margin-inline-end:8px;color:#8f80c8}
+.tiles-v3 .tile-v2.tile .tile-arrow{z-index:3;top:18px !important;inset-inline-end:18px !important;width:36px !important;height:36px !important;border-radius:50% !important}
+
+/* system section: rounder + nicer windows rows */
+.syspick{border-radius:40px !important;padding:48px 52px !important;
+  background:radial-gradient(120% 140% at 100% 0%,rgba(120,92,255,.2),transparent 55%),linear-gradient(160deg,rgba(32,27,58,.9),rgba(14,12,25,.94)) !important;
+  border:1px solid rgba(176,156,255,.2) !important}
+.syspick-os{gap:14px !important}
+.os-badge{border-radius:24px !important;padding:16px 20px !important;gap:16px !important;
+  background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02)) !important;border:1px solid rgba(176,156,255,.2) !important;
+  transition:transform .3s cubic-bezier(.3,1.3,.5,1),border-color .3s,background .3s !important}
+.os-badge:hover{border-color:rgba(176,156,255,.5) !important;background:linear-gradient(135deg,rgba(150,124,255,.16),rgba(92,184,255,.06)) !important}
+.os-badge .os-ic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;flex:none;color:#fff;
+  background:linear-gradient(135deg,#8a6dff,#4fa8ff);box-shadow:0 8px 20px rgba(110,90,240,.4),inset 0 1px 0 rgba(255,255,255,.3)}
+.os-badge .os-ic svg{width:22px;height:22px;fill:currentColor;stroke:none}
+.os-badge b{font:700 18px var(--en) !important}
+.os-badge small{padding:5px 12px;border-radius:999px;background:rgba(150,124,255,.14);border:1px solid rgba(176,156,255,.22);color:#d4c8ff !important}
+
+/* final download banner: bigger, bolder */
+.final-cta-sec .banner-v2{padding:72px 68px !important;border-radius:44px !important;min-height:400px;gap:40px !important;grid-template-columns:1.25fr .75fr !important;
+  background:radial-gradient(90% 120% at 0% 50%,rgba(130,96,255,.32),transparent 60%),radial-gradient(70% 90% at 100% 0%,rgba(80,160,255,.14),transparent 60%),linear-gradient(160deg,#1d1838,#0f0d1d) !important;
+  border:1px solid rgba(176,156,255,.28) !important;box-shadow:0 30px 80px rgba(70,44,180,.35),inset 0 1px 0 rgba(255,255,255,.08) !important}
+.final-cta-sec .banner-v2 h2{font-size:clamp(38px,4.8vw,62px) !important;line-height:1.25 !important;margin:14px 0 14px !important;
+  background:linear-gradient(180deg,#fff 30%,#c4b5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.final-cta-sec .banner-v2 p{font-size:18.5px !important;color:#cfc6ee !important;margin-bottom:32px !important}
+.final-cta-sec .banner-v2 .eyebrow{font-size:12.5px !important;padding:9px 18px !important}
+.final-cta-sec .banner-v2 .cta{gap:14px !important;flex-wrap:wrap}
+.final-cta-sec .banner-v2 .cta .btn{min-height:62px;padding:0 34px !important;font-size:17px !important;border-radius:999px !important}
+.final-cta-sec .banner-v2 .bdragon{max-width:330px !important;width:100%;animation:none !important;filter:drop-shadow(0 26px 50px rgba(124,58,237,.65)) !important}
+
+/* footer: bigger headings, better spacing, new bottom row */
+.foot .fcard{padding:44px 48px 30px !important;border-radius:36px !important}
+.foot .fgrid{gap:48px !important}
+.foot h4{font-size:19px !important;font-weight:800 !important;margin-bottom:20px !important;color:#efeaff !important}
+.foot ul{display:grid;gap:12px}
+.foot ul a{font-size:15px}
+.foot .about p{font-size:14px;line-height:2.05}
+.foot .fbottom{display:grid !important;grid-template-columns:1fr auto 1fr !important;align-items:center !important;gap:22px !important;
+  margin-top:34px !important;padding-top:26px !important;text-align:start !important;flex-direction:initial !important}
+.foot .fbottom .made{justify-content:flex-start !important;font-size:16px}
+.foot .fbottom .donate-foot{justify-self:center;margin:0 !important;max-width:420px}
+.foot .fbottom .legal-col{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:end}
+.foot .fbottom .legal-col .legal{font-size:12.5px !important;color:#8f8aa3 !important;max-width:400px;text-align:end !important;flex-basis:auto !important}
+.foot .fbottom .legal-col .cr{font-size:13.5px !important;color:#b3adc6 !important;justify-content:flex-end !important}
+
+@media(max-width:1000px){
+  .stats-v4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .final-cta-sec .banner-v2{grid-template-columns:1fr !important;text-align:center;padding:54px 34px !important}
+  .final-cta-sec .banner-v2 .cta{justify-content:center}
+  .final-cta-sec .banner-v2 .bdragon{max-width:220px !important;order:-1;justify-self:center}
+  .foot .fbottom{grid-template-columns:1fr !important;justify-items:center;text-align:center !important}
+  .foot .fbottom .made{justify-content:center !important}
+  .foot .fbottom .legal-col{align-items:center;text-align:center}
+  .foot .fbottom .legal-col .legal{text-align:center !important}
+  .foot .fbottom .legal-col .cr{justify-content:center !important}
+}
+@media(max-width:760px){
+  .syspick{padding:30px 22px !important;border-radius:32px !important}
+  .tiles-v3 .tile-v2.tile{border-radius:30px !important}
+  .foot .fcard{padding:32px 22px 24px !important;border-radius:30px !important}
+  .foot .fgrid{gap:30px !important}
+  .final-cta-sec .banner-v2{padding:40px 20px !important;border-radius:34px !important;min-height:0}
+  .final-cta-sec .banner-v2 .cta .btn{flex:1 1 100%;min-height:56px}
+  .eyebrow-xl{font-size:15px !important;padding:10px 20px !important}
+}
+@media(max-width:480px){
+  .stats-v4{gap:10px !important}
+  .stats-v4 .stat-glass{min-height:132px;padding:18px 10px !important;border-radius:24px !important}
+  .stats-v4 .stat-glass b{font-size:25px !important}
+  .stats-v4 .stat-glass > span{font-size:12px !important}
+  .stats-v4 .st-ic{width:36px;height:36px;border-radius:12px;margin-bottom:9px}
+}
+.stats-v4 .stat-glass b{min-height:36px}
+
+/* ============================================================================
+   v1.4.2 — SHOP: clear Rubika ID, bigger titles, nicer + lighter cards
+   ============================================================================ */
+.shop-notice{animation:none !important;max-width:980px;padding:26px 30px !important;border-radius:32px !important;gap:22px !important;
+  background:radial-gradient(80% 140% at 100% 0%,rgba(255,92,180,.16),transparent 60%),linear-gradient(150deg,rgba(38,28,62,.95),rgba(18,14,30,.96)) !important}
+.shop-notice:before{animation:none !important;background:linear-gradient(120deg,#ff6ec4,#9b7bff 45%,#5db8ff) !important}
+.shop-notice-ic{width:64px !important;height:64px !important;border-radius:22px !important}
+.shop-notice-ic svg{width:30px !important;height:30px !important}
+.shop-notice-tx{gap:8px !important}
+.shop-notice-tx>b{font-size:20px !important;font-weight:800;color:#fff !important}
+.shop-notice-tx>span{font-size:15px !important;color:#d6cfe6 !important}
+.rb-id{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;margin-top:6px;padding:9px 10px 9px 18px;border-radius:999px;cursor:pointer;font:inherit;
+  background:linear-gradient(135deg,rgba(255,110,196,.16),rgba(155,123,255,.16));border:1.5px solid rgba(255,140,210,.45);
+  box-shadow:0 10px 28px rgba(255,90,180,.18),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .25s ease,border-color .25s ease}
+[dir=rtl] .rb-id{padding:9px 18px 9px 10px}
+.rb-id:hover{transform:translateY(-2px);border-color:rgba(255,160,220,.8)}
+.rb-id .rb-logo{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;background:linear-gradient(135deg,#ff6ec4,#8f6bff)}
+.rb-id .rb-logo svg{width:20px;height:20px}
+.rb-id b{font:700 26px/1 var(--en);letter-spacing:.4px;background:linear-gradient(90deg,#ffb3e2,#ffffff 50%,#c9b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rb-id .rb-copy{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.09);color:#f3e8ff;font-size:12.5px}
+.rb-id .rb-copy svg{width:15px;height:15px}
+.rb-id .rb-copy em{font-style:normal}
+.rb-id.ok{border-color:#3fe28a}
+.rb-id.ok .rb-copy{background:rgba(63,226,138,.2)}
+.shop-notice-btn{min-height:56px !important;padding:0 28px !important;font-size:16px !important}
+
+.shop-page .item{border-radius:32px !important;padding:10px !important;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease !important;
+  background:linear-gradient(165deg,rgba(36,30,64,.88),rgba(15,13,26,.94)) !important;border:1px solid rgba(176,156,255,.16) !important;box-shadow:0 12px 28px rgba(0,0,0,.28) !important}
+.shop-page .item:hover{transform:translateY(-5px) !important;border-color:rgba(176,156,255,.45) !important;box-shadow:0 20px 40px rgba(76,54,150,.3) !important}
+.shop-page .item.glowb:before{display:none}
+.shop-page .item .stage{border-radius:24px !important}
+.shop-page .item .body{padding:18px 10px 8px !important}
+.shop-page .item .body h3{font-size:20px !important;font-weight:800 !important;line-height:1.5;color:#fff}
+.shop-page .item .en-t{font-size:12px !important;margin-top:3px !important;color:#a49cc0 !important}
+.shop-page .item .prices{margin:14px 0 16px !important;gap:10px;align-items:baseline}
+.shop-page .item .price{font-size:21px !important}
+.shop-page .item .acts .btn.block{min-height:50px !important;font-size:15px !important}
+.shop-page .item .tag{border-radius:999px !important;padding:5px 12px !important;font-size:12px !important}
+.shop-page .item .off{border-radius:999px !important;padding:6px 12px !important;font-size:12px !important}
+
+@media(max-width:760px){
+  .shop-notice{padding:24px 18px !important;border-radius:28px !important}
+  .shop-notice-tx{align-items:center !important;text-align:center}
+  .rb-id{align-self:center}
+  .rb-id b{font-size:22px}
+  .shop-page .item .body h3{font-size:18px !important}
+}
+@media(max-width:400px){ .rb-id{gap:8px} .rb-id b{font-size:19px} .rb-id .rb-copy em{display:none} }
+@media(max-width:1000px){
+  .final-cta-sec .banner-v2 .bdragon{position:relative !important;inset:auto !important;width:170px !important;height:auto !important;opacity:1 !important;margin:0 auto -6px;justify-self:center}
+  .final-cta-sec .banner-v2 h2{font-size:clamp(32px,8vw,44px) !important}
+}
+.brand>img{flex:none !important}
+@media(max-width:400px){
+  .top .bar{gap:6px !important}
+  .top .end{gap:5px !important}
+  .top .end .btn.icon,.top .end .langbtn,#burger{width:40px !important;min-width:40px !important;height:40px !important;padding:0 !important}
+  .top .end .signup-btn{height:40px !important;padding:0 14px !important;font-size:13px !important}
+  .top .end .login-btn{width:40px !important;height:40px !important;padding:0 !important}
+  .brand>img{width:34px !important;height:34px !important}
+}

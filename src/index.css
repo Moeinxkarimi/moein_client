@@ -1,0 +1,376 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #05030f;
+  --bg-deep: #07041a;
+  --bg-navy: #0a0620;
+  --bg-elev: #110a2b;
+  --glass: rgba(18, 12, 42, 0.62);
+  --glass-strong: rgba(24, 15, 52, 0.78);
+  --glass-soft: rgba(167, 139, 250, 0.06);
+  --line: rgba(167, 139, 250, 0.14);
+  --line-2: rgba(167, 139, 250, 0.24);
+  --line-3: rgba(167, 139, 250, 0.44);
+  --text: #f5f2ff;
+  --mut: #b9b0da;
+  --mut-2: #8c82b8;
+  --purple: #8b5cf6;
+  --purple-deep: #6d28d9;
+  --purple-soft: #c4b5fd;
+  --blue: #4f46e5;
+  --electric: #3b82f6;
+  --cyan: #22d3ee;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --font-body: 'IRANSansX', Tahoma, sans-serif;
+  --font-head: 'Morabba', 'IRANSansX', Tahoma, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--bg);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15.5px;
+    line-height: 1.85;
+    min-height: 100vh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-head);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--purple-deep);
+    color: #fff;
+  }
+
+  button, a, input, select, textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7c3aed, #3b82f6);
+  border-radius: 10px;
+  border: 2.5px solid var(--bg);
+}
+
+/* Direction helpers */
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gradient text */
+.nex-grad-text {
+  background: linear-gradient(110deg, #f5f3ff 0%, #c4b5fd 28%, #a78bfa 50%, #60a5fa 76%, #22d3ee 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nex-shimmer 8s ease-in-out infinite;
+}
+
+@keyframes nex-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Liquid Glass surfaces */
+.nex-glass {
+  background: linear-gradient(160deg, rgba(24, 16, 54, 0.72) 0%, rgba(11, 7, 28, 0.64) 100%);
+  backdrop-filter: blur(20px) saturate(1.35);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35);
+  border: 1px solid var(--line-2);
+  box-shadow:
+    0 24px 60px -28px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.nex-glass-card {
+  position: relative;
+  background: linear-gradient(165deg, rgba(22, 14, 50, 0.68) 0%, rgba(10, 6, 26, 0.62) 100%);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 20px 50px -28px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.35s var(--ease), border-color 0.3s ease, box-shadow 0.35s ease, background 0.3s ease;
+}
+
+.nex-glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(167, 139, 250, 0.42);
+  box-shadow:
+    0 26px 60px -24px rgba(109, 40, 217, 0.42),
+    0 0 0 1px rgba(56, 189, 248, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.nex-glow-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 45%, #2563eb 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  box-shadow:
+    0 16px 40px -14px rgba(124, 58, 237, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.25s var(--ease), box-shadow 0.3s ease, filter 0.25s ease;
+}
+
+.nex-glow-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 28%, rgba(255, 255, 255, 0.28) 50%, transparent 72%);
+  transform: translateX(-125%);
+  transition: transform 0.75s var(--ease);
+}
+
+.nex-glow-btn:hover::after {
+  transform: translateX(125%);
+}
+
+.nex-glow-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow:
+    0 20px 48px -12px rgba(79, 70, 229, 0.9),
+    0 0 24px -6px rgba(34, 211, 238, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.nex-glow-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.nex-outline-btn {
+  background: rgba(167, 139, 250, 0.08);
+  border: 1px solid var(--line-2);
+  color: var(--text);
+  backdrop-filter: blur(12px);
+  transition: transform 0.25s var(--ease), background 0.25s ease, border-color 0.25s ease;
+}
+
+.nex-outline-btn:hover {
+  background: rgba(167, 139, 250, 0.16);
+  border-color: rgba(56, 189, 248, 0.45);
+  transform: translateY(-2px);
+}
+
+.nex-outline-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Dragon blending (uploaded .webp dragons have pure black backdrops) */
+.dragon-blend {
+  mix-blend-mode: screen;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Subtle animations */
+@keyframes nex-drift-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-70px, 60px, 0) scale(1.1); }
+}
+@keyframes nex-drift-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(100px, -60px, 0) scale(1.14); }
+}
+@keyframes nex-drift-3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-80px, -50px, 0) scale(1.06); }
+}
+@keyframes nex-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -18px, 0) rotate(-1.5deg); }
+}
+@keyframes nex-float-mirror {
+  0%, 100% { transform: scaleX(-1) translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: scaleX(-1) translate3d(0, -18px, 0) rotate(-1.5deg); }
+}
+@keyframes nex-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+@keyframes nex-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes nex-soft-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.nex-orb-1 { animation: nex-drift-1 26s ease-in-out infinite; }
+.nex-orb-2 { animation: nex-drift-2 32s ease-in-out infinite; }
+.nex-orb-3 { animation: nex-drift-3 28s ease-in-out infinite; }
+.nex-float { animation: nex-float 10s ease-in-out infinite; }
+.nex-float-slow { animation: nex-float 18s ease-in-out infinite; }
+.nex-float-mirror { animation: nex-float-mirror 20s ease-in-out infinite; }
+.nex-enter { animation: nex-hero-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.nex-enter-d1 { animation: nex-hero-in 0.85s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.nex-enter-d2 { animation: nex-hero-in 0.9s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.nex-enter-d3 { animation: nex-hero-in 0.9s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.nex-page-in { animation: nex-page-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.nex-soft-appear { animation: nex-soft-appear 0.75s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.nex-soft-appear-d1 { animation: nex-soft-appear 0.8s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.nex-soft-appear-d2 { animation: nex-soft-appear 0.8s 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Scroll-triggered smooth reveal */
+.nex-reveal {
+  opacity: 0;
+  filter: blur(5px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+
+.nex-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+/* Grid backdrop */
+.nex-grid-bg {
+  background-image:
+    linear-gradient(rgba(167, 139, 250, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 12%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 12%, transparent 78%);
+}
+
+/* Modal / drawer open animations */
+@keyframes nex-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes nex-drawer-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes nex-modal-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.nex-fade-in { animation: nex-fade-in 0.22s ease both; }
+.nex-drawer-in { animation: nex-drawer-in 0.3s var(--ease) both; }
+.nex-modal-in { animation: nex-modal-in 0.28s var(--ease) both; }
+
+/* Subtle silk wave sheen for Iran flag hero client wallpaper */
+@keyframes nex-flag-wave {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.iran-wave-sheen {
+  background: linear-gradient(
+    112deg,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(255, 255, 255, 0.22) 22%,
+    rgba(0, 0, 0, 0.12) 44%,
+    rgba(255, 255, 255, 0.18) 68%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
+  background-size: 240% 240%;
+  animation: nex-flag-wave 11s ease-in-out infinite;
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .nex-grad-text,
+  .nex-orb-1,
+  .nex-orb-2,
+  .nex-orb-3,
+  .nex-float,
+  .nex-float-slow,
+  .nex-float-mirror,
+  .nex-enter,
+  .nex-enter-d1,
+  .nex-enter-d2,
+  .nex-enter-d3,
+  .nex-page-in,
+  .nex-soft-appear,
+  .nex-soft-appear-d1,
+  .nex-soft-appear-d2,
+  .iran-wave-sheen {
+    animation: none !important;
+  }
+  .nex-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .nex-glass-card,
+  .nex-glow-btn,
+  .nex-outline-btn {
+    transition: none !important;
+  }
+}

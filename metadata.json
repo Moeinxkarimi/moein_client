@@ -1,0 +1,6 @@
+{
+  "name": "Nex Client — نکس کلاینت",
+  "description": "وب‌سایت رسمی فارسی Nex Client؛ کلاینت و لانچر Minecraft 1.8.9 با طراحی Dark Liquid Glass، فروشگاه کازمتیک‌ها، پیش‌نمایش تعاملی سه‌بعدی، راهنمای نصب و پشتیبانی.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
